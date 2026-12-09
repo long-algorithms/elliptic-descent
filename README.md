@@ -161,3 +161,5 @@ The proof and coordinate conventions are in
 
 MIT. Copyright (c) 2026 Christopher D. Long.
 Sage/PARI remain separate dependencies under their own licenses.
+
+[November research note on conditional small-prime bounds and finite square-class certificates](docs/research/2026-11-square-class-certificates/).
