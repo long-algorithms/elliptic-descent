@@ -116,6 +116,31 @@ The [release guide](docs/v0.5.md) distinguishes independent checks, shared-kerne
 comparisons and portable evidence replay. Passing tests are not formal
 verification or an independent computation of every number-field class group.
 
+## Research toward unified arbitrary-degree descent
+
+The [December 2026 research note and reproducible prototype](docs/research/2026-12-unified-descent/)
+record eight research directions beyond the released 4-descent implementation.
+The note develops a fixed residual-field cohomological reduction for prime-power
+descent, a size-only stopping certificate for the exact primary exponent and
+invariant factors of Tate–Shafarevich groups, and a proposed quantitative
+extraction from recent arithmetic tensor geometry work. It also treats local
+Kummer-image linear algebra and the extension to general number fields and
+abelian varieties.
+
+The finite-module prototype is independent of Sage and can be checked with:
+
+```sh
+cd docs/research/2026-12-unified-descent
+python3 test_core.py
+```
+
+The tests cover exact modular kernels, abstract cohomology quotients and synthetic
+Sha profiles, not actual higher Selmer computations. Fixed-degree arithmetic,
+efficient local restriction data and effective all-prime exponent bounds remain
+open in this project. The recent reported Sha-finiteness and BSD rank proofs are
+not independently audited here; the prime-specific stopping certificate itself
+needs only certified inputs. The v0.5.0 release contract is unchanged.
+
 ## Documentation
 
 - [v0.5 release contract, independent checks and audit](docs/v0.5.md)
