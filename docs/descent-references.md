@@ -152,6 +152,20 @@ that their respective algorithms are implemented in this repository.
   and [thesis collection](https://www.dpmms.cam.ac.uk/~taf1000/phd_theses.html).
 - [ANTS X: explicit 5-descent paper and examples](https://mathweb.ucsd.edu/~kedlaya/ants10/paper-fisher.html).
 
+## Recent inputs for the unified-descent research program
+
+- **F. Étienne (2025)**, [*An algorithm to compute Selmer groups via resolutions by permutation modules*](https://arxiv.org/abs/2504.13506).
+  General finite Galois modules, permutation resolutions and arithmetic bottlenecks.
+- **OpenAI (December 2026)**, [*Arithmetic tensor geometry*](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026)
+  and [*Simultaneous adelic comparison and arithmetic tensor geometry*](https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026).
+  Potential quantitative comparison machinery.
+- **OpenAI (December 2026)**, [*Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*](https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026)
+  and [*On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q*](https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026).
+  Reported Sha finiteness and BSD rank equality, not a general leading-term formula.
+  See our [research note](research/2026-12-unified-descent/) for the conditional
+  effectivity target and independent elementary stopping criterion. These recent
+  manuscripts are not independently verified here.
+
 ## Editorial conventions
 
 Prefer an author-hosted manuscript, arXiv, DOI or official software manual.
