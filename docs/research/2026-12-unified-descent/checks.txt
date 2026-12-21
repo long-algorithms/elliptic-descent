@@ -1,0 +1,5 @@
+modular kernels checked by exhaustive enumeration: 1440
+cyclic cohomology quotients: 96
+synthetic Sha profiles: 240
+negative controls passed
+presentation-derived relation tests passed
