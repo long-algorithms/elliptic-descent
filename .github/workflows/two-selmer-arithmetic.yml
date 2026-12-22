@@ -2,7 +2,7 @@ name: Two-Selmer arithmetic audit
 on:
   push:
     branches: [main]
-  pull_request:
+    paths: ['.github/release-candidate']
 permissions:
   contents: read
 jobs:

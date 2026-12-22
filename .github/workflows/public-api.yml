@@ -2,7 +2,7 @@ name: Public API audit
 on:
   push:
     branches: [main]
-  pull_request:
+    paths: ['.github/release-candidate']
 permissions:
   contents: read
 jobs:

@@ -2,8 +2,7 @@ name: Relative arithmetic fixtures
 on:
   push:
     branches: [main]
-  pull_request:
-  workflow_dispatch:
+    paths: ['.github/release-candidate']
 permissions:
   contents: read
 jobs:

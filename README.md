@@ -106,9 +106,13 @@ sage -python benchmarks/independent_mw.py --fixture all
 sage -python benchmarks/public_api.py --verify
 ```
 
-CI retains the complete relative, arithmetic, local, pairing, fibre, group and
-API regression suites, Python-version and minimum-SymPy checks, and wheel/sdist
-audits. Six independently bounded rational quotients check group structure;
+Pull requests and ordinary pushes to `main` run [Quick checks](.github/workflows/quick.yml).
+This single Python job has a three-minute timeout. It checks arithmetic,
+API contracts, release safeguards and both research examples.
+
+[Marked release candidates](docs/release-publication.md#publishing-a-new-version)
+run the full Sage and Python suites, independent comparisons, evidence
+replays and distribution audits. Six independently bounded rational quotients check group structure;
 four also compare every named covering and sum using rational points and exact
 Sage division tests. This is distinct from replaying our own geometric evidence.
 Published Magma examples and eclib/PARI comparisons remain in the corpus; no

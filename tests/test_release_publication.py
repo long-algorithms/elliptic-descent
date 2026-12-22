@@ -211,18 +211,35 @@ def test_failed_mathematical_inventory_prevents_any_draft_mutation(monkeypatch):
         publisher.publish('owner/repo',SHA,replacement='123@'+old)
 
 
-def test_every_release_gate_runs_on_main_without_path_filtering():
-    # A tooling/documentation-only merge must not strand the exact-head gate.
-    import re
+def test_full_audits_share_the_release_candidate_trigger():
     from release_gate import WORKFLOWS
-    for name in WORKFLOWS:
-        text = (ROOT/'.github/workflows'/name).read_text()
-        match = re.search(r'^  push:\n((?:    .*\n)*)', text, re.M)
-        assert match is not None, name
-        block = match[1]
-        assert 'paths:' not in block and 'paths-ignore:' not in block, name
-        assert 'branches-ignore:' not in block, name
-        assert block.strip() == 'branches: [main]', name
+    workflows = ROOT/'.github/workflows'
+    assert len(WORKFLOWS) == 9
+    for name, title in WORKFLOWS.items():
+        text = (workflows/name).read_text()
+        assert text.split('permissions:', 1)[0] == (
+            f"name: {title}\non:\n  push:\n    branches: [main]\n"
+            "    paths: ['.github/release-candidate']\n"
+        ), name
+
+
+def test_quick_checks_are_short_and_cannot_qualify_a_release():
+    from release_gate import WORKFLOWS, selected_runs
+    text = (ROOT/'.github/workflows/quick.yml').read_text()
+    assert 'quick.yml' not in WORKFLOWS
+    assert 'on:\n  push:\n    branches: [main]\n  pull_request:\n' in text
+    assert 'timeout-minutes: 3' in text and 'contents: write' not in text
+    assert 'publish_release.py' not in text and 'upload-artifact' not in text
+    quick = dict(id=1, path='.github/workflows/quick.yml', name='Quick checks',
+                 head_sha=SHA, head_branch='main', event='push',
+                 status='completed', conclusion='success')
+    assert selected_runs([quick], SHA) is None
+    # Even eight real audits plus a passing quick run are insufficient.
+    audits = [dict(quick, id=i, path='.github/workflows/'+name, name=title)
+              for i, (name, title) in enumerate(WORKFLOWS.items(), 2)]
+    for i in range(len(audits)):
+        assert selected_runs([quick, *audits[:i], *audits[i+1:]], SHA) is None
+    assert set(selected_runs([quick, *audits], SHA)) == set(WORKFLOWS)
 
 
 def test_group_replay_has_separate_budget_without_omitting_any_fixture():

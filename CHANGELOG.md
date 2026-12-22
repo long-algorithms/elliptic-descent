@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Run a short Python suite on pull requests and ordinary pushes to `main`.
+  Reserve the nine full audits for pushes that change `.github/release-candidate`.
+
 - Require manual publication from `main` after all nine audits pass on the
   same commit. Remove the one-time draft recovery arguments used for v0.5.0.
 - Test that a conflicting release tag blocks publication before artifact
