@@ -1,35 +1,40 @@
 # elliptic-descent
 
-**v0.5.0: explicit 4-Selmer groups and marked coverings over the rationals.**
+Compute explicit 4-Selmer groups and marked coverings of elliptic curves over
+the rationals. The curve-level API returns the labelled 2-Selmer group,
+Cassels–Tate pairing, global 4-Selmer classes and their group law. It retains
+generators, invariant factors, relations, coordinates and covering maps to
+the original curve, together with arithmetic assumptions and evidence.
 
-The curve-level API computes the labelled 2-Selmer group, Cassels–Tate pairing,
-global 4-Selmer classes and their group law. It returns generators, invariant
-factors, relations, coordinates and explicit covering maps to the original
-elliptic curve. Exact evidence, arithmetic assumptions and partial results are
-retained throughout. See the [release contract and audit](docs/v0.5.md).
+[Download v0.5.0](https://github.com/long-algorithms/elliptic-descent/releases/tag/v0.5.0)
+· [Release contract](docs/v0.5.md) · [Public API](docs/public-api.md)
+· [Research notes](#research-notes)
 
-This is an exact reference implementation, not an exact Mordell–Weil rank or
-saturation algorithm, a general minimization/point-search package, or a claimed
-performance match for Magma. Difficult number fields and local calculations can
-require substantial time and memory.
+The implementation targets exact descent. General point search, minimization,
+Mordell–Weil rank and saturation are outside its scope. Difficult number fields
+and local calculations can require substantial time and memory.
 
 ## Install and run
 
-Full descent requires SageMath. From a checkout of the release:
+Full descent requires SageMath. Download the wheel from the release above and run
+
+```sh
+sage -pip install ./elliptic_descent-0.5.0-py3-none-any.whl
+```
+
+To reproduce the released source tests, start in a clean checkout of the
+[v0.5.0 tag](https://github.com/long-algorithms/elliptic-descent/tree/v0.5.0).
 
 ```sh
 sage -pip install '.[test]'
 ELLIPTIC_DESCENT_REQUIRE_SAGE=1 sage -python -m pytest -q
 ```
 
-A downloaded release wheel can instead be installed with
-`sage -pip install ./elliptic_descent-0.5.0-py3-none-any.whl`.
-The optional `fast` extra enables exact FLINT acceleration; it does not change
-proof requirements. Pure geometry, evidence replay and many tests also run with
-Python 3.10+ and SymPy without Sage. The package is not being published to PyPI
-by this release process.
+The optional `fast` extra enables exact FLINT acceleration with the same proof
+requirements. Python 3.10+ and SymPy suffice for pure geometry, portable
+evidence replay and many tests. Releases are distributed through GitHub.
 
-Run examples under Sage's Python, not its preparser:
+Run the examples with Sage's Python interpreter (`sage -python`).
 
 ```python
 from elliptic_descent import four_descent
@@ -109,37 +114,31 @@ Sage division tests. This is distinct from replaying our own geometric evidence.
 Published Magma examples and eclib/PARI comparisons remain in the corpus; no
 new live Magma comparison or external mathematical review is claimed.
 
-Release assets include the wheel, source distribution, checksums and a
-single-revision verification bundle. Publication requires every named workflow,
-all expected benchmark fixtures and the installed-distribution audit to pass.
-The [release guide](docs/v0.5.md) distinguishes independent checks, shared-kernel
-comparisons and portable evidence replay. Passing tests are not formal
-verification or an independent computation of every number-field class group.
+The [v0.5.0 release](https://github.com/long-algorithms/elliptic-descent/releases/tag/v0.5.0)
+includes the wheel, source distribution, checksums, distribution manifest,
+audit report and verification bundle. All nine required workflows must pass
+on the same commit. See the [audit inventory](docs/v0.5.md#required-final-revision-gates)
+and [publication procedure](docs/release-publication.md). Finite tests cannot
+establish formal correctness or independently verify every number-field class group.
 
-## Research toward unified arbitrary-degree descent
+## Research notes
 
-The [December 2026 research note and reproducible prototype](docs/research/2026-12-unified-descent/)
-record eight research directions beyond the released 4-descent implementation.
-The note develops a fixed residual-field cohomological reduction for prime-power
-descent, a size-only stopping certificate for the exact primary exponent and
-invariant factors of Tate–Shafarevich groups, and a proposed quantitative
-extraction from recent arithmetic tensor geometry work. It also treats local
-Kummer-image linear algebra and the extension to general number fields and
-abelian varieties.
+These experiments live on `main` outside the v0.5.0 release. Run the checks
+from the repository root with Python 3.10+.
 
-The finite-module prototype is independent of Sage and can be checked with:
+- [Unified descent](docs/research/2026-12-unified-descent/) explores fixed
+  residual fields and a stopping criterion for the primary exponent of the
+  Tate–Shafarevich group. The prototype checks finite modules and synthetic
+  profiles. Computing higher Selmer groups and bounding all relevant primes
+  remain open tasks in this project.
+- [Small-prime certificates](docs/research/2026-11-square-class-certificates/)
+  separate rational square classes. The prime bound assumes Dirichlet GRH.
+  The exhibited certificate can be checked unconditionally.
 
 ```sh
-cd docs/research/2026-12-unified-descent
-python3 test_core.py
+python3 docs/research/2026-12-unified-descent/test_core.py
+python3 docs/research/2026-11-square-class-certificates/verify.py
 ```
-
-The tests cover exact modular kernels, abstract cohomology quotients and synthetic
-Sha profiles, not actual higher Selmer computations. Fixed-degree arithmetic,
-efficient local restriction data and effective all-prime exponent bounds remain
-open in this project. The recent reported Sha-finiteness and BSD rank proofs are
-not independently audited here; the prime-specific stopping certificate itself
-needs only certified inputs. The v0.5.0 release contract is unchanged.
 
 ## Documentation
 
@@ -151,8 +150,7 @@ needs only certified inputs. The v0.5.0 release contract is unchanged.
 
 ## References
 
-These are the **core sources for our 4-descent implementation**, rather than a
-comprehensive literature survey. See the separate
+The references below cover the 4-descent implementation. See the
 [**descent-algorithms bibliography**](docs/descent-references.md) for 2-, 3-,
 5-, 6-, 7-, 8-, 9- and 12-descent, isogeny descents, arithmetic and software.
 The proof and coordinate conventions are in
@@ -186,5 +184,3 @@ The proof and coordinate conventions are in
 
 MIT. Copyright (c) 2026 Christopher D. Long.
 Sage/PARI remain separate dependencies under their own licenses.
-
-[November research note on conditional small-prime bounds and finite square-class certificates](docs/research/2026-11-square-class-certificates/).

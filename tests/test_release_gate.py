@@ -159,11 +159,16 @@ def test_annotated_tags_resolve_without_rewriting_them(monkeypatch):
     assert publisher.tag_commit('owner/repo','v0.5.0') is None
 
 
-def test_release_workflow_does_not_publish_from_pull_request_code():
+def test_publication_requires_explicit_dispatch_on_main():
     text = (ROOT/'.github/workflows/release.yml').read_text()
     assert 'pull_request:' not in text and 'pull_request_target:' not in text
-    assert "github.event.workflow_run.event == 'push'" in text
-    assert 'branches: [main]' in text and 'persist-credentials: false' in text
+    assert text.split('\non:\n', 1)[1].split('\npermissions:', 1)[0] == '  workflow_dispatch:'
+    assert "    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'\n" in text
+    assert 'ref: ${{ github.sha }}' in text and 'RELEASE_SHA: ${{ github.sha }}' in text
+    assert 'persist-credentials: false' in text
+    assert '--replace-draft' not in text and '--recover-draft-tag' not in text
+    assert 'REPLACE_DRAFT' not in text and 'RECOVER_DRAFT_TAG' not in text
+    assert 'python tools/publish_release.py --repository "$GITHUB_REPOSITORY" --revision "$RELEASE_SHA"' in text
     assert 'contents: write' in text and 'actions: read' in text
     assert 'cancel-in-progress: false' in text
 
@@ -202,3 +207,26 @@ def test_same_named_python_reports_do_not_replace_sage_reports(tmp_path):
     (sage/'independent-rank_one.jsonl').write_text('{}')
     with pytest.raises(ValueError, match='exactly one'):
         gate.artifact_path(tmp_path, 'independent-rank_one.jsonl')
+
+
+@pytest.mark.parametrize('recovery', [False, True])
+def test_published_tag_at_other_revision_stops_before_recovery_or_artifacts(monkeypatch, recovery):
+    old = 'b'*40
+    monkeypatch.setenv('GITHUB_REPOSITORY', 'owner/repo')
+    monkeypatch.setattr(publisher.subprocess, 'check_output', lambda *a, **k: SHA+'\n')
+    monkeypatch.setattr(publisher, 'gh', lambda *a, **k: pytest.fail('unexpected gh call'))
+    monkeypatch.setattr(publisher, 'stage_and_publish', lambda *a, **k: pytest.fail('unexpected write'))
+
+    def read_only(path, optional=False):
+        if path == 'repos/owner/repo/git/ref/heads/main':
+            return {'object': {'sha': SHA}}
+        if path == f'repos/owner/repo/actions/runs?head_sha={SHA}&event=push&per_page=100&page=1':
+            return {'workflow_runs': runs()}
+        if path == 'repos/owner/repo/git/ref/tags/v'+gate.VERSION:
+            return {'object': {'type': 'commit', 'sha': old}}
+        pytest.fail('unexpected request: '+path)
+
+    monkeypatch.setattr(publisher, 'api', read_only)
+    options = dict(replacement='123@'+'c'*40, recovery_tag='untagged-observed') if recovery else {}
+    with pytest.raises(ValueError, match='refusing to replace a release tag'):
+        publisher.publish('owner/repo', SHA, **options)

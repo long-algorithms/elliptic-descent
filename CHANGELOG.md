@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.5.0 — Curve-level 4-Selmer groups over Q
+## Unreleased
+
+- Require manual publication from `main` after all nine audits pass on the
+  same commit. Remove the one-time draft recovery arguments used for v0.5.0.
+- Test that a conflicting release tag blocks publication before artifact
+  downloads or draft changes, including when recovery arguments are supplied.
+- Document the [unified descent prototype](docs/research/2026-12-unified-descent/)
+  and [square-class certificates](docs/research/2026-11-square-class-certificates/).
+  These experiments do not change the released API.
+
+## [0.5.0](https://github.com/long-algorithms/elliptic-descent/releases/tag/v0.5.0) — Curve-level 4-Selmer groups over Q · 2026-11-01
 
 - Add six independent eclib/torsion/rational-quotient audits on installed wheels.
 - Compare all named covering classes and sums with rational Kummer-4 classes on four curves.
@@ -42,7 +52,6 @@
 - Construct the zero 2-Selmer class as multiplication by two on the original curve.
 - Preserve markings through relative descent, Sage normalization and verified imported-map adapters.
 - Add the eight-step v0.5 plan, exact regression tests, Sage comparisons and interface benchmarks.
-- Publish v0.5.0 only after the final integrated release audit passes.
 
 ## 0.4.0 — All squarefree degree-four factorization types
 

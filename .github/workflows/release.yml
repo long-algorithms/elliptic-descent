@@ -1,9 +1,5 @@
 name: Publish audited v0.5.0
 on:
-  workflow_run:
-    workflows: [Tests, Distribution audit, Four-Selmer group audit, Global fibre audit, Public API audit, Independent release validation, Two-Selmer arithmetic audit, Two-quadratic arithmetic audit, Relative arithmetic fixtures]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 permissions: {}
 concurrency:
@@ -11,7 +7,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -20,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -29,9 +25,5 @@ jobs:
       - name: Audit exact-head artifacts and publish only after every gate passes
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
-          # Exact draft state observed after PR18's failed metadata update.
-          # No wildcard tag or revision is authorized by this recovery.
-          REPLACE_DRAFT: '430578096@0658ca646e6731944a72d5a3cce68daa13188451'
-          RECOVER_DRAFT_TAG: 'untagged-5fe73484876f78cf17f5'
-        run: python tools/publish_release.py --repository "$GITHUB_REPOSITORY" --revision "$RELEASE_SHA" --replace-draft "$REPLACE_DRAFT" --recover-draft-tag "$RECOVER_DRAFT_TAG"
+          RELEASE_SHA: ${{ github.sha }}
+        run: python tools/publish_release.py --repository "$GITHUB_REPOSITORY" --revision "$RELEASE_SHA"
