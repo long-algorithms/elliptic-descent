@@ -130,6 +130,9 @@ establish formal correctness or independently verify every number-field class gr
 These experiments live on `main` outside the v0.5.0 release. Run the checks
 from the repository root with Python 3.10+.
 
+- [Amortized Cassels–Tate reconstruction](docs/research/2026-12-twist-descent/PAIRING.md) recovers
+  marked pairings on two families of 2^30 twists and ranks candidates for
+  point searches. Includes direct comparisons and independent matrix checks.
 - [Abstract 8-Selmer bounds and a twist search](docs/research/2026-12-twist-descent/) resolves
   E113 via a 2-isogeny and screens 134,217,728 twists of a conductor-431
   curve using pair data. The prototype trusts PARI and reports unresolved

@@ -2,6 +2,10 @@
 
 Research prototype, 24 December 2026. This directory is separate from the released Sage implementation. Its evidence depends on PARI's rational descent routines. It has no dependency on conjectural analytic ranks or on the new finiteness preprint.
 
+## Amortized pairing reconstruction
+
+The [next experiment](PAIRING.md) reconstructs marked Cassels–Tate matrices in two separate families of 2^30 twists. It includes [benchmarks and audit](PAIRING-AUDIT.md) and a [rank-search shortlist](leaders.json).
+
 ## Results
 
 For the input [0,0,0,-12769,0], the solver determines rank 0, Selmer-8 of type (2,2,4,4), and 2-primary Sha of type (4,4). See [the computation](e113.json). The method works whenever the bounds below meet. Otherwise it reports an interval. It does not produce marked 8-coverings or compute an arbitrary higher pairing.
