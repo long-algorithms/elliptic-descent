@@ -1,0 +1,61 @@
+{
+  "rank_bounds": [
+    0,
+    0
+  ],
+  "d3_bounds": [
+    0,
+    0
+  ],
+  "status": "exact_abstract",
+  "base": {
+    "model": [
+      "0",
+      "0",
+      "0",
+      "-12769",
+      "0"
+    ],
+    "torsion": [
+      2,
+      2
+    ],
+    "sel2": 4,
+    "pairing_rank": 0,
+    "d1": 2,
+    "d2": 2,
+    "independent": 0
+  },
+  "witnesses": [
+    {
+      "root": "0",
+      "data": {
+        "model": [
+          "0",
+          "0",
+          "0",
+          "51076",
+          "0"
+        ],
+        "torsion": [
+          2
+        ],
+        "sel2": 3,
+        "pairing_rank": 2,
+        "d1": 2,
+        "d2": 0,
+        "independent": 0
+      }
+    }
+  ],
+  "sel8": [
+    2,
+    2,
+    4,
+    4
+  ],
+  "sha2_primary": [
+    4,
+    4
+  ]
+}
