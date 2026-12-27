@@ -130,6 +130,10 @@ establish formal correctness or independently verify every number-field class gr
 These experiments are outside the v0.5.0 release. Run the checks
 from the repository root with Python 3.10+.
 
+- [Ninth pairing and partial 32-descent](docs/research/2026-12-fisher-descent/LEVEL9.md)
+  on entries 12 and 16 give the exact 32-Selmer groups of the 2-isogenous quotients
+  and 16 explicit classes on each twist above doubled and translated classes.
+  The two marked ninth signs and the rank record remain open for this search.
 - [Higher descent on nine quadratic twists](docs/research/2026-12-fisher-descent/NINE.md)
   and the [four seventh pairings](docs/research/2026-12-fisher-descent/FOUR.md) exclude seven candidates for quadratic rank six with torsion
   $C_2\times C_{10}$. Entries 12 and 16 survive with explicit locally soluble 16-coverings.
