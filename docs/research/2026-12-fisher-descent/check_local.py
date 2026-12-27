@@ -166,7 +166,11 @@ def audit(path):
     row = e["i"]
     eta = ETA[row]
     S = e["S"]
-    wit = json.loads(path.with_name(f"c5_{row}.json").read_text())
+    wit = json.loads(
+        path.with_name(
+            "c5_13_7.json" if path.name == "dlfour13_7.json" else f"c5_{row}.json"
+        ).read_text()
+    )
     vals, neg = local(o, wit, ev, od, S, eta)
     # C5 has Jacobian E'. A local lift has scale in the evaluated
     # coset of the E' Kummer image. Its quotient is E with x rescaled

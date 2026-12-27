@@ -2,7 +2,7 @@
 
 27 December 2026
 
-**Four of 25 twists remain candidates after [higher descent on the nine initial survivors](NINE.md).** This is a search filter on one list of rational curves. It proves no new record. Each surviving bound still permits a twist rank below two.
+**Two of 25 twists remain candidates after [16-descent](FOUR.md).** The bounds on entries 12 and 16 still allow twist rank two. No new point has been certified.
 
 The [input data](curves10.json) contain the two coefficients and four rational abscissas per row from [Andrej Dujella’s rank-four list for cyclic torsion of order ten](https://web.math.pmf.unizg.hr/~duje/tors/z10.html), in page order on the date above. The model is $y^2+xy=x^3+a_4x+a_6$. The curve used in the [seventh pairing](THETA7.md) is row 7.
 
@@ -23,7 +23,7 @@ Use the [separate replay](THETA7.md) for row 7. The optional PARI run can be slo
 |---:|---:|---:|---:|---:|---|
 | 1 | 2962854953041 | +1 | 0 | 0 | Below target |
 | 2 | 55325286553 | -1 | 1 | 1 | Below target |
-| 3 | 1242408188659 | +1 | 2 | 2 | [8-covering](NINE.md) |
+| 3 | 1242408188659 | +1 | 2 | 0 | [Seventh pairing](FOUR.md) |
 | 4 | 1065333545 | +1 | 2 | 0 | Below target |
 | 5 | 1193609292799 | +1 | 2 | 0 | [Fourth pairing](NINE.md) |
 | 6 | 431209253497 | -1 | 3 | 1 | [Cassels–Tate](NINE.md) |
@@ -32,11 +32,11 @@ Use the [separate replay](THETA7.md) for row 7. The optional PARI run can be slo
 | 9 | 4472286585789 | +1 | 2 | 0 | Below target |
 | 10 | 18327029514105 | -1 | 1 | 1 | Below target |
 | 11 | 2059216626531 | +1 | 0 | 0 | Below target |
-| 12 | 828680528299 | +1 | 2 | 2 | [8-covering](NINE.md) |
-| 13 | -1605262625535 | +1 | 4 | 2 | [Opposite pairing and 8-covering](NINE.md) |
+| 12 | 828680528299 | +1 | 2 | 2 | [16-coverings](FOUR.md) |
+| 13 | -1605262625535 | +1 | 4 | 0 | [Seventh pairing](FOUR.md) |
 | 14 | -13960317834503 | -1 | 1 | 1 | Below target |
 | 15 | -140843918670335 | +1 | 2 | 0 | [Fifth pairing](NINE.md) |
-| 16 | 288950584484881 | +1 | 2 | 2 | [8-covering](NINE.md) |
+| 16 | 288950584484881 | +1 | 2 | 2 | [16-coverings](FOUR.md) |
 | 17 | 68533521897 | +1 | 2 | 0 | Below target |
 | 18 | 67167181251247 | -1 | 3 | 1 | Below target |
 | 19 | -735102610552871 | -1 | 3 | 1 | [Cassels–Tate](NINE.md) |
@@ -47,4 +47,4 @@ Use the [separate replay](THETA7.md) for row 7. The optional PARI run can be slo
 | 24 | 424339542519214 | +1 | 2 | 0 | Below target |
 | 25 | -6249916146753111 | +1 | 2 | 0 | Below target |
 
-The four remaining rows are **3, 12, 13 and 16**. The [higher-descent audit](NINE.md) gives the subsequent pairings, the exact 8-Selmer groups for seven of the nine initial survivors and the consequences of assuming strong BSD.
+The [first higher-descent audit](NINE.md) and [four seventh pairings](FOUR.md) leave **12 and 16**. The marked 16-coverings are locally soluble on both rows. The rational point question is open.

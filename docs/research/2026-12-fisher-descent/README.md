@@ -2,7 +2,7 @@
 
 **27 December 2026. Research prototype. The rank record is unchanged.**
 
-**[Higher descent on the nine initial survivors](NINE.md)** eliminates five more twists. Only rows 3, 12, 13 and 16 can still yield rank six in this list. Each has an everywhere locally soluble 8-covering and a twist rank upper bound of two. [Exact Selmer groups](FILTRATION.md) and [independent checks](INDEPENDENT.md) are available.
+**[Seventh pairings and explicit 16-descent](FOUR.md)** leave only entries 12 and 16 of the [25 rational inputs](SCREEN.md) as rank-six candidates. Entries 3 and 13 have quadratic rank four unconditionally. Each surviving entry has two locally soluble 16-coverings above the marked first class. The [nine-row calculation](NINE.md) gives the earlier steps.
 
 ## Fisher’s row 7
 

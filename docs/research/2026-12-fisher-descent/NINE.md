@@ -2,27 +2,27 @@
 
 27 December 2026
 
-**Four of the nine twists still allow rank two.** The other five cannot improve the [quadratic rank-five record](https://web.math.pmf.unizg.hr/~duje/tors/torsquad.html) for $C_2\times C_{10}$. We found no new independent point. The [initial screen](SCREEN.md) explains the row numbers, the base rank four, the exact torsion over the quadratic field, and the rank decomposition.
+**Two of the nine twists still allow rank two after [16-descent](FOUR.md).** The other seven cannot improve the [quadratic rank-five record](https://web.math.pmf.unizg.hr/~duje/tors/torsquad.html) for $C_2\times C_{10}$. We found no new independent point. The [initial screen](SCREEN.md) explains the row numbers, the base rank four, the exact torsion over the quadratic field, and the rank decomposition.
 
 Here $F=E^{(d)}$, $K=\mathbf Q(\sqrt d)$, and each $E$ is the rational curve from the corresponding row of [Dujella's list](https://web.math.pmf.unizg.hr/~duje/tors/z10.html). The upper bounds and Selmer calculations are algebraic. Only the last column uses strong BSD.
 
 | Row | $d$ | Bound on rank of $F$ | Decisive calculation | Rank of $E(K)$ assuming BSD |
 |---:|---:|---:|---|---|
-| 3 | 1242408188659 | 2 | 2 locally soluble sixth-stage scales | 4 or 6 |
+| 3 | 1242408188659 | 0 | Nonzero seventh pairing | 4 |
 | 5 | 1193609292799 | 0 | Nonzero fourth pairing | 4 |
-| 13 | −1605262625535 | 2 | Opposite third pairing, then 8 sixth-stage scales | 4 or 6 |
+| 13 | −1605262625535 | 0 | Opposite third pairing, then nonzero seventh pairing | 4 |
 | 6 | 431209253497 | 1 | Nontrivial Cassels–Tate pairing | 5 |
-| 12 | 828680528299 | 2 | 2 sixth-stage scales | 4 or 6 |
+| 12 | 828680528299 | 2 | Two locally soluble 16-coverings | 4 or 6 |
 | 15 | −140843918670335 | 0 | Nonzero fifth pairing | 4 |
-| 16 | 288950584484881 | 2 | 2 sixth-stage scales | 4 or 6 |
+| 16 | 288950584484881 | 2 | Two locally soluble 16-coverings | 4 or 6 |
 | 19 | −735102610552871 | 1 | Nontrivial Cassels–Tate pairing | 5 |
 | 22 | −16465797612729839 | 0 | Nonzero fifth pairing | 4 |
 
-The ranks four in rows 5, 15 and 22 are unconditional. Each of those three twists has $\mathrm{Sha}(F)[2^\infty]\simeq C_4^2$. The other four even-sign twists have two independent order-eight Selmer classes. Their possible origin in the Tate–Shafarevich group is the remaining ambiguity.
+The ranks four in rows 3, 5, 13, 15 and 22 are unconditional. The twists in 5, 15 and 22 have $\mathrm{Sha}(F)[2^\infty]\simeq C_4^2$. The [four seventh pairings](FOUR.md) give $C_8^2$ on 3 and $C_4^2\oplus C_8^2$ on 13. The earlier tables below preserve the original choices of coverings through the sixth step. Entry 13 uses a different earlier lift in the seventh calculation.
 
 ## Evidence and reproduction
 
-Use Python with assertions enabled and [the pinned packages](requirements.txt) in this directory. The following commands check the claims above.
+Use Python with assertions enabled and [the pinned packages](requirements.txt) in this directory. These commands check the initial calculation. For the seventh pairing and 16-descent also run the [four-row replay](FOUR.md).
 
 ~~~sh
 python3 search10.py
@@ -71,21 +71,21 @@ We found no nonzero rational projective point with primitive integral coordinate
 
 ## What strong BSD adds
 
-Assume [the December 25 statement for elliptic curves over the rationals](https://github.com/openai/math/blob/main/history.md#december-25-2026). This note does not audit that proof. The functional equation and the rank equality imply the parity used in the table. In particular **one certified point of infinite order** on any of 3, 12, 13 and 16 would suffice for quadratic rank six under that assumption.
+Assume [the December 25 statement for elliptic curves over the rationals](https://github.com/openai/math/blob/main/history.md#december-25-2026). This note does not audit that proof. The functional equation and the rank equality imply the parity used in the table. In particular **one certified point of infinite order** on either 12 or 16 would suffice for quadratic rank six under that assumption.
 
-There is also an exact test for a central-value computation. Write $\Omega_F$ for the full real Néron period. Each surviving twist has rational torsion of order two. At rank zero the [8-Selmer calculation](FILTRATION.md) forces $|\mathrm{Sha}(F)[8]|=64$ for 3, 12 and 16 and $1024$ for 13. The finite alternating pairing implies that the quotient of the full order by this number is an integer square. Thus for each row
+There is also an exact test for a central-value computation. Write $\Omega_F$ for the full real Néron period. Each surviving twist has rational torsion of order two. At rank zero the [16-Selmer calculation](FOUR.md) forces $|\mathrm{Sha}(F)[16]|=256$ on 12 and 16. On 3 and 13 the corresponding orders are 64 and 1024. The finite alternating pairing implies that the quotient of the full order by this number is an integer square. Thus for each row
 $$
 \frac{L(F,1)}{\Omega_F}=0\quad\text{or}\quad u n^2,\qquad n\in\mathbf Z_{>0}.
 $$
 
-| Row | $\prod c_p$ | $u=\#\mathrm{Sha}(F)[8]\prod c_p/4$ at rank zero |
+| Row | $\prod c_p$ | $u=\#\mathrm{Sha}(F)[16]\prod c_p/4$ at rank zero |
 |---:|---:|---:|
 | 3 | 409600000 | 6553600000 |
-| 12 | 204800000 | 3276800000 |
+| 12 | 204800000 | 13107200000 |
 | 13 | 102400000 | 26214400000 |
-| 16 | 16384000000 | 262144000000 |
+| 16 | 16384000000 | 1048576000000 |
 
-The [arithmetic check](bsd_nine.py) recomputes conductors, torsion, root numbers and local Tamagawa products. It does not evaluate $L(F,1)$. A rigorous upper bound strictly below the appropriate positive threshold would force rank two. The conductors range from about $1.75\cdot10^{38}$ to $2.99\cdot10^{42}$ on these four rows. The next algebraic test is the seventh pairing on the two surviving directions in each row, as in [the earlier obstruction on row 7](THETA7.md).
+The [arithmetic check](bsd_nine.py) recomputes conductors, torsion, root numbers and local Tamagawa products. It does not evaluate $L(F,1)$. A rigorous upper bound strictly below the appropriate positive threshold would force rank two. The conductors range from about $1.75\cdot10^{38}$ to $2.99\cdot10^{42}$ on these four rows. The next potentially decisive pairing on entries 12 and 16 is the ninth.
 
 ## Priority check on 27 December 2026
 

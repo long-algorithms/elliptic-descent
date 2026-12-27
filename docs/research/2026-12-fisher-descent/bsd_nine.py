@@ -7,7 +7,9 @@ the full real Neron period on the minimal curve.
 import json
 from math import isqrt, prod
 from pathlib import Path
+
 from cypari import pari
+
 from quadratic_descent import factors, model, sf
 
 
@@ -27,9 +29,9 @@ def run():
         if w == -1:
             print(i, "odd sign, BSD rank 1", flush=True)
             continue
-        excluded = i in (5, 15, 22)
-        # If r=0 use the certified order of Sha[8] in FILTRATION.md.
-        order = 16 if excluded else 1024 if i == 13 else 64
+        excluded = i in (3, 5, 13, 15, 22)
+        # Use the rank-zero orders of Sha[16] proved in FOUR.md.
+        order = {3: 64, 13: 1024, 12: 256, 16: 256}.get(i, 16)
         assert isqrt(order) ** 2 == order
         unit = int(tau) * order // 4
         assert 4 * unit == int(tau) * order
