@@ -6,7 +6,7 @@ from fifth import P, block, curved, flat, ij, isqrt, json, mat, mul, quotient, s
 
 def companion(C, row, lift, info):
     D, X, Y = info["dual"]
-    t = P(f"Mod(t,t^2-{D})")
+    t = P(f"Mod(t,t^2-({D}))")
     l = P(X) + t * P(Y)
     q = mat(C["conic"])
     k = row["k"]
@@ -64,7 +64,8 @@ def companion(C, row, lift, info):
     a = (mu**2 - D * nu**2) * rat
     r = P(isqrt(int(a.numerator()))) / isqrt(int(a.denominator()))
     L0 = curved(
-        sum((mu * X[i] + D * nu * Y[i]) * Y1[i] for i in range(4)) + r / rr * Y1[4]
+        sum((mu * X[i] + D * nu * Y[i]) * Y1[i] for i in range(4))
+        + (1 if rat > 0 else -1) * r / rr * Y1[4]
     )
     from itertools import combinations
 
@@ -94,7 +95,7 @@ def companion(C, row, lift, info):
 def twist(F, G, d):
     # Translation of the binary quartic by the rational involution
     H = det(2 * F, 2 * G)
-    f, g = list(P.nffactor(P(f"t^2-{d}"), H)[0])
+    f, g = list(P.nffactor(P(f"t^2-({d})"), H)[0])
     u, v = f.polcoef(1), f.polcoef(0)
     U, V = g.polcoef(1), g.polcoef(0)
     # projective matrix [-a b;1 a] interchanging the roots of both factors

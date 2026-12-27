@@ -1,6 +1,10 @@
-# Rank zero and the seventh pairing on Fisher’s twist
+# Higher descent on quadratic twists of rank-four curves
 
 **27 December 2026. Research prototype. The rank record is unchanged.**
+
+**[Higher descent on the nine initial survivors](NINE.md)** eliminates five more twists. Only rows 3, 12, 13 and 16 can still yield rank six in this list. Each has an everywhere locally soluble 8-covering and a twist rank upper bound of two. [Exact Selmer groups](FILTRATION.md) and [independent checks](INDEPENDENT.md) are available.
+
+## Fisher’s row 7
 
 **The [seventh pairing](THETA7.md) rules out this twist.** Its five active Hilbert symbols are $+1,+1,-1,-1,-1$ at $2,3,5,7,13$. The product is $-1$. The twist has rank zero and its full 2-primary Tate–Shafarevich group is $C_8\times C_8$. The rank over the quadratic field is exactly four. No BSD or parity assumption is used.
 

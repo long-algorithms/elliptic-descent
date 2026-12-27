@@ -2,7 +2,7 @@
 
 27 December 2026
 
-**Nine of 25 twists remain candidates.** This is a search filter on one list of rational curves. It proves no new record. Each surviving bound still permits a twist rank below two.
+**Four of 25 twists remain candidates after [higher descent on the nine initial survivors](NINE.md).** This is a search filter on one list of rational curves. It proves no new record. Each surviving bound still permits a twist rank below two.
 
 The [input data](curves10.json) contain the two coefficients and four rational abscissas per row from [Andrej Dujella’s rank-four list for cyclic torsion of order ten](https://web.math.pmf.unizg.hr/~duje/tors/z10.html), in page order on the date above. The model is $y^2+xy=x^3+a_4x+a_6$. The curve used in the [seventh pairing](THETA7.md) is row 7.
 
@@ -19,32 +19,32 @@ python3 search10.py --pairings
 
 Use the [separate replay](THETA7.md) for row 7. The optional PARI run can be slow and its searches may use different auxiliary choices. All bounds below concern the **twist**.
 
-| Row | $d$ | Root number | First bound | Bound after screen | Status |
+| Row | $d$ | Root number | First bound | Latest bound | Status |
 |---:|---:|---:|---:|---:|---|
 | 1 | 2962854953041 | +1 | 0 | 0 | Below target |
 | 2 | 55325286553 | -1 | 1 | 1 | Below target |
-| 3 | 1242408188659 | +1 | 2 | 2 | Open |
+| 3 | 1242408188659 | +1 | 2 | 2 | [8-covering](NINE.md) |
 | 4 | 1065333545 | +1 | 2 | 0 | Below target |
-| 5 | 1193609292799 | +1 | 2 | 2 | Open |
-| 6 | 431209253497 | -1 | 3 | 3 | Open |
+| 5 | 1193609292799 | +1 | 2 | 0 | [Fourth pairing](NINE.md) |
+| 6 | 431209253497 | -1 | 3 | 1 | [Cassels–Tate](NINE.md) |
 | 7 | 1646853330721 | +1 | 2 | 0 | Seventh pairing |
 | 8 | 12058163477710 | -1 | 1 | 1 | Below target |
 | 9 | 4472286585789 | +1 | 2 | 0 | Below target |
 | 10 | 18327029514105 | -1 | 1 | 1 | Below target |
 | 11 | 2059216626531 | +1 | 0 | 0 | Below target |
-| 12 | 828680528299 | +1 | 2 | 2 | Open |
-| 13 | -1605262625535 | +1 | 4 | 4 | Open |
+| 12 | 828680528299 | +1 | 2 | 2 | [8-covering](NINE.md) |
+| 13 | -1605262625535 | +1 | 4 | 2 | [Opposite pairing and 8-covering](NINE.md) |
 | 14 | -13960317834503 | -1 | 1 | 1 | Below target |
-| 15 | -140843918670335 | +1 | 2 | 2 | Open |
-| 16 | 288950584484881 | +1 | 2 | 2 | Open |
+| 15 | -140843918670335 | +1 | 2 | 0 | [Fifth pairing](NINE.md) |
+| 16 | 288950584484881 | +1 | 2 | 2 | [8-covering](NINE.md) |
 | 17 | 68533521897 | +1 | 2 | 0 | Below target |
 | 18 | 67167181251247 | -1 | 3 | 1 | Below target |
-| 19 | -735102610552871 | -1 | 3 | 3 | Open |
+| 19 | -735102610552871 | -1 | 3 | 1 | [Cassels–Tate](NINE.md) |
 | 20 | 4789738309144558 | -1 | 1 | 1 | Below target |
 | 21 | 2104063709626690 | +1 | 2 | 0 | Below target |
-| 22 | -16465797612729839 | +1 | 2 | 2 | Open |
+| 22 | -16465797612729839 | +1 | 2 | 0 | [Fifth pairing](NINE.md) |
 | 23 | -714916168703681 | -1 | 1 | 1 | Below target |
 | 24 | 424339542519214 | +1 | 2 | 0 | Below target |
 | 25 | -6249916146753111 | +1 | 2 | 0 | Below target |
 
-The open rows are **3, 5, 6, 12, 13, 15, 16, 19 and 22**. Row 13 has the largest initial upper bound, four, over $d=-1605262625535$. A large 2-Selmer group can also come from the Tate–Shafarevich group, as row 7 illustrates. Rows 3 and 5 offer smaller two-dimensional quotients on which to try the next alternating pairing. These choices are computational priorities, with no assertion about the probability of finding the required points.
+The four remaining rows are **3, 12, 13 and 16**. The [higher-descent audit](NINE.md) gives the subsequent pairings, the exact 8-Selmer groups for seven of the nine initial survivors and the consequences of assuming strong BSD.

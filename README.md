@@ -130,6 +130,11 @@ establish formal correctness or independently verify every number-field class gr
 These experiments live on `main` outside the v0.5.0 release. Run the checks
 from the repository root with Python 3.10+.
 
+- [Higher descent on nine quadratic twists](docs/research/2026-12-fisher-descent/NINE.md)
+  eliminates five candidates for quadratic rank six with torsion
+  $C_2\times C_{10}$. Four survive with explicit locally soluble 8-coverings.
+  The [filtration calculation](docs/research/2026-12-fisher-descent/FILTRATION.md)
+  gives seven exact 8-Selmer groups.
 - [Seventh pairing on Fisher’s twist](docs/research/2026-12-fisher-descent/THETA7.md)
   computes the obstruction to 16-descent using a locally soluble degree-128 lift.
   The twist by $1646853330721$ has rank zero and 2-primary Tate–Shafarevich

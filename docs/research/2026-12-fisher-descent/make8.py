@@ -23,7 +23,7 @@ def splitting(A, B, g, D):
     # Subtract the unique pencil member making the values at the two vertices zero.
     t = P("x")
     H = det(A, B)
-    fac = P.nffactor(P(f"t^2-{D}"), H)[0]
+    fac = P.nffactor(P(f"t^2-({D})"), H)[0]
     for r in fac:
         q = P.Mod(t, r)
         v = (A * q + B).matker()[0]
@@ -40,7 +40,7 @@ def comp():
     C, row, lift, info = list(inputs())[16]
     F, G, M, l0, k0 = companion(C, row, lift, info)
     a, r, D = twist(F, G, info["dual"][0])
-    t = P(f"Mod(t,t^2-{D})")
+    t = P(f"Mod(t,t^2-({D}))")
     A, B = [curved(lift[q]) for q in ("F", "G")]
     target = F * (a + t * r) + G
     return D, t, target, M, l0, k0, A, B, lift, info
