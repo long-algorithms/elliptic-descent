@@ -1,5 +1,7 @@
 # Higher descent on the Fisher example
 
+The [octic search](OCTIC.md) and [seventh lift](SEVENTH.md) continue this audit. The rank bounds below are unchanged.
+
 ## Input and rank question
 
 The [Zagreb list](https://web.math.pmf.unizg.hr/~duje/tors/z10.html) credits the original rational curve to Tom Fisher in 2016. The identifier 4.7 means the seventh entry on that page at the time of the calculation. Use the exact coefficients in fisher.json if the page order changes.

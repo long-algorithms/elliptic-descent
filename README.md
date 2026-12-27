@@ -131,8 +131,9 @@ These experiments live on `main` outside the v0.5.0 release. Run the checks
 from the repository root with Python 3.10+.
 
 - [Fisher’s quadratic twist and higher descent](docs/research/2026-12-fisher-descent/) gives
-  32 explicit 4-cover models, a verified locally soluble 8-cover above the
-  squareclass 35, and a bounded point search. The twist rank remains open.
+  32 explicit 4-cover models and a locally soluble degree-128 lift above
+  squareclass 35. Two searches exclude points of primitive coordinate height
+  through $2\cdot10^{17}$ on one degree-eight model. The twist rank remains open.
 - [Amortized Cassels–Tate reconstruction](docs/research/2026-12-twist-descent/PAIRING.md) recovers
   marked pairings on two families of 2^30 twists and ranks candidates for
   point searches. Includes direct comparisons and independent matrix checks.

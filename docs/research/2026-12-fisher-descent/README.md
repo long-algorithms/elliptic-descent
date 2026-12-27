@@ -1,6 +1,8 @@
-# Fisher’s twist survives 8-descent
+# Fisher’s twist through seven degree-two steps
 
 **27 December 2026. Research prototype. The rank record is unchanged.**
+
+We constructed a [locally soluble degree-128 lift](SEVENTH.md) above the selected 8-covering. The [degree-eight model and search](OCTIC.md) exclude primitive coordinate height through $2\cdot10^{17}$ on that model. Two lattice calculations agree. The next pairing and the rank of the twist remain open.
 
 We verified a locally soluble 8-covering above the squareclass $35$ on the twist by $d=1646853330721$ of Tom Fisher’s seventh entry on the [rank-four page for cyclic torsion of order ten](https://web.math.pmf.unizg.hr/~duje/tors/z10.html). The 2-Selmer computation, the covering and the higher descent pairings give
 
@@ -31,8 +33,10 @@ The exact curve equations, the original four rational abscissas, and the two ini
 | Point search | No point with primitive projective sup norm at most $10^{16}$ on any of the 32 models. The bound was $10^{18}$ on the model used for the next certificate. See [search.txt](search.txt). |
 | Fifth degree-two step from $F$ | [Companion forms and scale candidates](covers5.json) on the 32 models. Each list has 32 entries. |
 | Sixth degree-two step from $F$ | One [explicit 8-covering](cover8.json) with [finite witnesses](places8.json) and a real sign test. The fifth and sixth scales used here are $1558728490$ and $10230$. |
+| Degree-eight model of the sixth curve | [20 quadrics and a projection](octic.json) from [eight trace sections](tspace.json). No primitive point through $2\cdot10^{17}$ in sup norm. |
+| Seventh degree-two step from $F$ | [Companion](comp7.json), [mixed product and scale](lift7.json), [direct finite witnesses](direct7.json). The scale is $-22494$. |
 
-The models are marked by their maps. The counts include different presentations and do not count distinct elements of Sha. The search heights refer to the particular integral four-coordinate systems. A bound on one model need not transfer to another. The value $10^{18}$ gives no corresponding bound of 18 digits on the original elliptic curve. No large-height search on a minimized degree-eight model is claimed.
+The models are marked by their maps. The counts include different presentations and do not count distinct elements of Sha. The search heights refer to the particular integral four-coordinate systems. A bound on one model need not transfer to another. The value $10^{18}$ gives no corresponding bound of 18 digits on the original elliptic curve. The reduced degree-eight model is a separate search. Global minimality has not been established.
 
 ## Reproduce
 
@@ -70,8 +74,41 @@ tail -n +2 search.txt | diff - alternative.log
 
 The numeric argument at the end is the worker count. The search log gives the initial quartic number, third scale, fourth scale, number of initial lattices, number of final boxes, number of three-coordinate tuples and the hits. The search includes a few extra vectors beyond the stated bound. For a primitive hit pass the quartic number, the two signed scales and its four coordinates to recover.py. It checks both quadrics and the image equation.
 
-## Where to go next
+## Degree eight and the seventh lift
 
-For rank exclusion the next potentially informative pairing is Fisher’s seventh pairing on the surviving three-dimensional side. A nonzero alternating pairing there would lower the bound to zero. For point recovery the immediate task is to reduce the explicit 8-covering to a small projective model and search that model. A lift through 8 leaves several further stages before a 64-covering.
+Run the following after the earlier certificate checks. The fourth command checks the two lattice methods on a planted point and rejects corrupted inputs.
 
-The [audit and prior work](AUDIT.md) give the conventions, proof, independent checks and limitations. This directory is separate from the released Sage interface.
+~~~sh
+python3 audit_octic.py
+python3 audit7.py
+python3 pairs7.py
+python3 check_octic.py
+~~~
+
+The following commands rebuild the octic, the companion, the mixed product, the scale and both sets of local witnesses. Numerical reduction can choose a different integral basis on another platform. The exact model checks run on the committed data.
+
+~~~sh
+python3 tracebasis.py
+cmp rebuilt-tspace.json tspace.json
+python3 build_octic.py
+cmp rebuilt-octic.json octic.json
+python3 make7.py
+cmp rebuilt-comp7.json comp7.json
+python3 compare7.py
+python3 find7.py
+python3 pairs7.py --rebuild
+~~~
+
+For the full point search use the commands below on a system with multiprocessing fork support. The final numeric arguments are worker counts. Both searches compute their inputs from the equations. Their detailed counts and limitations are in [OCTIC.md](OCTIC.md). A future hit can be checked by passing eight integer coordinates to recover_octic.py.
+
+~~~sh
+python3 points8.py
+python3 search8.py 4
+python3 dual8.py 4
+~~~
+
+## Remaining obstruction
+
+[SEVENTH.md](SEVENTH.md) gives the exact quotient whose square root defines the seventh lift and the local factors for the remaining pairing. A normalized pushout on that new curve is still needed to evaluate $\Theta_7(35,1365)$. A nonzero value excludes the twist as a rank-six route. A zero value permits another descent step. Neither local solubility nor bounded point exclusion settles this question.
+
+The [original audit](AUDIT.md) covers the rank bounds and descent through 8. The [octic audit](OCTIC.md) includes the renewed priority check. This directory is separate from the released Sage interface.
