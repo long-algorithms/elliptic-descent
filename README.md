@@ -130,10 +130,11 @@ establish formal correctness or independently verify every number-field class gr
 These experiments live on `main` outside the v0.5.0 release. Run the checks
 from the repository root with Python 3.10+.
 
-- [Fisher’s quadratic twist and higher descent](docs/research/2026-12-fisher-descent/) gives
-  32 explicit 4-cover models and a locally soluble degree-128 lift above
-  squareclass 35. Two searches exclude points of primitive coordinate height
-  through $2\cdot10^{17}$ on one degree-eight model. The twist rank remains open.
+- [Seventh pairing on Fisher’s twist](docs/research/2026-12-fisher-descent/THETA7.md)
+  computes the obstruction to 16-descent using a locally soluble degree-128 lift.
+  The twist by $1646853330721$ has rank zero and 2-primary Tate–Shafarevich
+  group $C_8\times C_8$. The original curve has rank four over the quadratic field.
+  [Certificate and replay](docs/research/2026-12-fisher-descent/).
 - [Amortized Cassels–Tate reconstruction](docs/research/2026-12-twist-descent/PAIRING.md) recovers
   marked pairings on two families of 2^30 twists and ranks candidates for
   point searches. Includes direct comparisons and independent matrix checks.

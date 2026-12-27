@@ -1,4 +1,4 @@
-"""Local inputs for the unresolved seventh pairing. No eighth pushout is assumed."""
+"""Local inputs to the seventh pairing, evaluated in pair16.py."""
 
 from local7 import adic, terms, root, Fr as Q
 from audit8 import issq, value, ij4, ij, I3, S

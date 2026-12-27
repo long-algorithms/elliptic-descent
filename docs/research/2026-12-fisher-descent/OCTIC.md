@@ -6,7 +6,7 @@ $$
  \max_{0\le i<8}|Y_i|\le 2\cdot10^{17}.
 $$
 
-This statement concerns a single immersion and a single lift. It cannot rule out rational points of larger height or points on the other lifts. The search does not establish an upper bound on the canonical height of a missing point.
+The [seventh pairing](THETA7.md) independently excludes a global point on this lift. The search by itself covers one immersion of one lift and only the height range shown. The search does not establish an upper bound on the canonical height of a missing point.
 
 ## From the tangent orbit to eight sections
 

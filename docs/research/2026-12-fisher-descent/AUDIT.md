@@ -1,6 +1,6 @@
 # Higher descent on the Fisher example
 
-The [octic search](OCTIC.md) and [seventh lift](SEVENTH.md) continue this audit. The rank bounds below are unchanged.
+The [octic search](OCTIC.md) and [seventh lift](SEVENTH.md) continue this audit. The [seventh pairing](THETA7.md) subsequently resolves the rank interval below and computes the full 2-primary Tate–Shafarevich group.
 
 ## Input and rank question
 

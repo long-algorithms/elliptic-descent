@@ -1,8 +1,10 @@
-# Fisher’s twist through seven degree-two steps
+# Rank zero and the seventh pairing on Fisher’s twist
 
 **27 December 2026. Research prototype. The rank record is unchanged.**
 
-We constructed a [locally soluble degree-128 lift](SEVENTH.md) above the selected 8-covering. The [degree-eight model and search](OCTIC.md) exclude primitive coordinate height through $2\cdot10^{17}$ on that model. Two lattice calculations agree. The next pairing and the rank of the twist remain open.
+**The [seventh pairing](THETA7.md) rules out this twist.** Its five active Hilbert symbols are $+1,+1,-1,-1,-1$ at $2,3,5,7,13$. The product is $-1$. The twist has rank zero and its full 2-primary Tate–Shafarevich group is $C_8\times C_8$. The rank over the quadratic field is exactly four. No BSD or parity assumption is used.
+
+For the full proof and reproduction commands see [THETA7.md](THETA7.md) and [theta7.json](theta7.json). The [degree-128 lift](SEVENTH.md) is everywhere locally soluble. The next pairing obstructs a locally soluble 16-covering over that class. A separate [screen of 25 rational curves](SCREEN.md) records the other candidates.
 
 We verified a locally soluble 8-covering above the squareclass $35$ on the twist by $d=1646853330721$ of Tom Fisher’s seventh entry on the [rank-four page for cyclic torsion of order ten](https://web.math.pmf.unizg.hr/~duje/tors/z10.html). The 2-Selmer computation, the covering and the higher descent pairings give
 
@@ -16,12 +18,12 @@ Here $F=E^{(d)}$ is the twist. This is a computational result with an explicit c
 |---|---|
 | Rank of $E(\mathbf Q)$ | 4 |
 | Torsion of $E(\mathbf Q(\sqrt d))$ | $C_2\times C_{10}$ |
-| Rank of $F(\mathbf Q)$ | 0 to 2, either 0 or 2 under rank parity |
-| Quadratic rank | 4 to 6, either 4 or 6 under rank parity |
+| Rank of $F(\mathbf Q)$ | 0 |
+| Quadratic rank | 4 |
 | [Zagreb record](https://web.math.pmf.unizg.hr/~duje/tors/torsquad.html) | At least 5 over $\mathbf Q(\sqrt{2740223761})$, Helm and Voznyy |
 | Rank needed here | 6 |
 
-If the twist has rank zero then its Tate–Shafarevich group already contains $C_8\times C_8$. If the twist has rank two then its 2-primary Tate–Shafarevich group is trivial. The covering and the finite point searches do not distinguish those two cases. The reported height near 12384 and the 64-descent belong to the different field in the record announcement.
+The reported height near 12384 and the 64-descent belong to the different field in the record announcement.
 
 ## What was computed
 
@@ -35,6 +37,7 @@ The exact curve equations, the original four rational abscissas, and the two ini
 | Sixth degree-two step from $F$ | One [explicit 8-covering](cover8.json) with [finite witnesses](places8.json) and a real sign test. The fifth and sixth scales used here are $1558728490$ and $10230$. |
 | Degree-eight model of the sixth curve | [20 quadrics and a projection](octic.json) from [eight trace sections](tspace.json). No primitive point through $2\cdot10^{17}$ in sup norm. |
 | Seventh degree-two step from $F$ | [Companion](comp7.json), [mixed product and scale](lift7.json), [direct finite witnesses](direct7.json). The scale is $-22494$. |
+| Obstruction to the eighth step | [Normalized pushout and pairing](THETA7.md). The image of the 16-Selmer group at level two is the torsion line. |
 
 The models are marked by their maps. The counts include different presentations and do not count distinct elements of Sha. The search heights refer to the particular integral four-coordinate systems. A bound on one model need not transfer to another. The value $10^{18}$ gives no corresponding bound of 18 digits on the original elliptic curve. The reduced degree-eight model is a separate search. Global minimality has not been established.
 
@@ -107,8 +110,14 @@ python3 search8.py 4
 python3 dual8.py 4
 ~~~
 
-## Remaining obstruction
+## Seventh pairing
 
-[SEVENTH.md](SEVENTH.md) gives the exact quotient whose square root defines the seventh lift and the local factors for the remaining pairing. A normalized pushout on that new curve is still needed to evaluate $\Theta_7(35,1365)$. A nonzero value excludes the twist as a rank-six route. A zero value permits another descent step. Neither local solubility nor bounded point exclusion settles this question.
+After checking the earlier lifts, run the exact certificate, the separate local evaluation and the mutation tests.
 
-The [original audit](AUDIT.md) covers the rank bounds and descent through 8. The [octic audit](OCTIC.md) includes the renewed priority check. This directory is separate from the released Sage interface.
+~~~sh
+python3 pair16.py
+python3 cross16.py
+python3 test16.py
+~~~
+
+The [proof](THETA7.md) explains the two norm equations, support at good primes, squareclass reconstruction and the rank and Tate–Shafarevich consequences. The calculations in this directory are separate from the released Sage interface.

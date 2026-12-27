@@ -81,15 +81,15 @@ The polar vector $(1,0,0,-4)$ in [make7.py](make7.py) is specific to this exampl
 
 An initial local-image run applied $d$ a second time to the already twisted input. The corrected run gives 32 candidate scales in place of 16. The smallest absolute scale remains $-22494$. At $3397291$ the corrected witness uses $X_0=2$. The regression rejects the erroneous $X_0=3$. The base-field point count used for cross-checks now takes its input from `base.a`. The actual point exclusion uses the defining equations.
 
-This is one checked branch. A seventh lift alone gives no improved rank bound. The obstruction for a further lift requires a new pushout or an equivalent pairing calculation. The rank-zero possibility with nontrivial Tate–Shafarevich group remains open.
+This is one checked branch. A seventh lift alone gives no improved rank bound. The obstruction for a further lift requires a new pushout or an equivalent pairing calculation. The [subsequent pairing calculation](THETA7.md) proves rank zero and identifies the 2-primary Tate–Shafarevich group.
 
-## Direct lifts and the remaining pairing
+## Direct lifts and the input to the seventh pairing
 
 [direct7.json](direct7.json) provides a separate direct check at every prime of $S$. Each entry gives an approximation to $x$, an approximation to $w$ as a fraction, and a sign for the modular root defining $v$. [pairs7.py](pairs7.py) checks the Hensel bounds directly and tests whether $\Psi/(-22494)$ is a nonzero local square. This test uses no translation or local-image dimension. It reuses the exact radicand and precision routines from the translation check. The five active primes below have freshly lifted representatives from the quartic charts. The other seven use the earlier quartic inputs with compatible signs.
 
 By [Fisher’s pairing theorem](https://www.dpmms.cam.ac.uk/~taf1000/papers/higherdesc.pdf), the only entry needed on the quotient by rational torsion is $\Theta_7(35,1365)$. Indeed the opposite side is already the torsion line, so $S_7(F)=S_6(F)$. Alternation leaves only one off-diagonal entry on the two-dimensional quotient. A nonzero pairing forces twist rank zero. A zero pairing allows the next Selmer lift and by itself supplies no rational point.
 
-For a future pushout function $g$ on the seventh curve corresponding to the rational nonzero 2-torsion of the isogenous Jacobian, normalize it to have even vertical orders outside $S$, or include any extra places explicitly. Assuming this normalization, at all other odd primes both arguments of the Hilbert symbol are units modulo squares. At the real place $1365$ is positive. Among primes in $S$, $1365$ is nonsquare only at $2,3,5,7,13$. For local values $q_p=g(P_p)\ne0,\infty$, write $e_p=v_p(q_p)$ and $u_p=p^{-e_p}q_p$. The product of the relevant Hilbert symbols reduces to
+For a pushout function $g$ on the seventh curve corresponding to the rational nonzero 2-torsion of the isogenous Jacobian, normalize it to have even vertical orders outside $S$, or include any extra places explicitly. Assuming this normalization, at all other odd primes both arguments of the Hilbert symbol are units modulo squares. At the real place $1365$ is positive. Among primes in $S$, $1365$ is nonsquare only at $2,3,5,7,13$. For local values $q_p=g(P_p)\ne0,\infty$, write $e_p=v_p(q_p)$ and $u_p=p^{-e_p}q_p$. The product of the relevant Hilbert symbols reduces to
 
 $$
  (-1)^{e_2+e_5}
@@ -99,4 +99,4 @@ $$
  \left(\frac{u_{13}}{13}\right).
 $$
 
-Here the symbols use the reductions of the units. The explicit local factors in `pairs7.local_sign` agree with PARI on representatives of every local squareclass in $S$. This is a formula for evaluating a future input. The $q_p$ have not been computed. In particular $\Psi$ is the function used to **construct** the seventh curve and cannot substitute for $g$ on that curve.
+Here the symbols use the reductions of the units. The explicit local factors in `pairs7.local_sign` agree with PARI on representatives of every local squareclass in $S$. The [next certificate](THETA7.md) constructs $g$, checks its normalization and evaluates this formula. Here $\Psi$ defines the seventh curve itself.
