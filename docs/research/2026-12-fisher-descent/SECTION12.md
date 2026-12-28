@@ -60,3 +60,7 @@ $$
 follows by checking $j^2=c^2-af$. Impose the vanishing of the sum of these linear forms modulo the prime. In integer-basis coordinates this defines a lattice of index the large prime. It still spans the full rational vector space. Weighted LLL gives a basis with maximum entry length 109 bits. Saturate the rational span of the eight coefficient matrices in the integer matrix lattice by dual Hermite form and apply LLL. The resulting maximum was 52 bits.
 
 For each selected small prime take the common radical, divide the forms on the radical by the prime and lift their new common radical divided by the prime. This preserves integrality of pairings as in [PLANE2](PLANE2.md). The index exponents were 20, 12, 11, 5, 3, 8 and 2 at 2, 3, 5, 7, 19, 71 and 401 respectively. Applying LLL to the enlarged domain and then to the eight outputs gave the reported 40 bits. Basis choices can vary. The final checks use the original conic, so no claim of minimality or assumption about LLL quality is needed.
+
+## Explicit point
+
+[The conic point and original tangent](TANGENT12.md) are now verified. The rank-two transfer remains open.
