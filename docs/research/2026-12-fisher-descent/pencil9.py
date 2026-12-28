@@ -14,7 +14,7 @@ def read(stem):
     return json.loads(Path(stem + ".json").read_text())
 
 
-def test(i, j):
+def test(i, j, tangent=False):
     inp = read(f"comp7_{i}" if j else f"dlfour{i}_1")
     L = quadratic(inp["D"])
     d = L(*[Q(*z) for z in inp["d"]])
@@ -255,6 +255,8 @@ def test(i, j):
     def coord(z):
         return [str(u) for u in (z.x.a, z.x.b, z.y.a, z.y.b)]
 
+    if tangent:
+        return [list(map(coord, row)) for row in [L0, lin, Z0]], coord(d1)
     m0 = project(lam, lam)
     gamma = project([M(bar(x.x)) for x in lam], lin, True)
     alpha = project(lam, L0)
