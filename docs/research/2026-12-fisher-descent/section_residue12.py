@@ -39,7 +39,7 @@ def check_prime(B, H, n):
     a, b, c = G[0][0], G[0][1], G[1][1]
     disc = (b * b - a * c) % n
     assert a and pow(disc, (n - 1) // 2, n) == 1
-    print("Smooth binary zero at the remaining degree-one place")
+    return reduce, G
 
 
 if __name__ == "__main__":
@@ -53,3 +53,4 @@ if __name__ == "__main__":
             n //= l
     assert n.bit_length() == 1825
     check_prime(B, H, n)
+    print("Smooth binary zero at the remaining degree-one place")

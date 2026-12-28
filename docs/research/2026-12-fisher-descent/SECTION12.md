@@ -43,3 +43,20 @@ $$
  (U,V)=(1+ms,C-5ms).
 $$
 The limiting real slope $-5$ passed the real tests. Interpolating the degree-at-most-16 norm polynomial at 17 integer samples allowed a fast preliminary search for prime remainders. Several preliminary hits failed over 401. The successful parameter was $s=2330$. Only the displayed final section is used in the proof, independently of interpolation and search choices.
+
+## Coordinate recovery in small coefficients
+
+After the above checks, run `python3 conic_lattice12.py`. In this run the largest coefficient of the resulting eight symmetric integer matrices has **40 bits**. The [replay](conic_lattice12.py) returns 24 rows $W_i$ in $M^3$, eight matrices $F_j$ of size 24, and a rational output transformation $V$. It verifies the full rank of the rational coordinate matrix of the rows, invertibility of $V$, and the identity
+$$
+ (z^t F_j z)_{j=1}^8
+ = V\,\mathrm{coords}\bigl(H[\textstyle\sum_i z_i W_i]\bigr)
+$$
+entry by entry. Here $H[w]=wHw^t$. A nonzero common rational zero gives a nonzero $M$-point on the conic and conversely. The number of variables has increased. The bit bound concerns matrix entries and does not imply a small point.
+
+To absorb the large prime, at the degree-one place write the upper triangle in row order as $a,b,c,d,e,f$. Choose $h^2=b^2-ad$ and $j=(bc-ae)/h$ in the residue field. The identity
+$$
+ aH[x]=(ax_0+bx_1+cx_2)^2-(hx_1+jx_2)^2
+$$
+follows by checking $j^2=c^2-af$. Impose the vanishing of the sum of these linear forms modulo the prime. In integer-basis coordinates this defines a lattice of index the large prime. It still spans the full rational vector space. Weighted LLL gives a basis with maximum entry length 109 bits. Saturate the rational span of the eight coefficient matrices in the integer matrix lattice by dual Hermite form and apply LLL. The resulting maximum was 52 bits.
+
+For each selected small prime take the common radical, divide the forms on the radical by the prime and lift their new common radical divided by the prime. This preserves integrality of pairings as in [PLANE2](PLANE2.md). The index exponents were 20, 12, 11, 5, 3, 8 and 2 at 2, 3, 5, 7, 19, 71 and 401 respectively. Applying LLL to the enlarged domain and then to the eight outputs gave the reported 40 bits. Basis choices can vary. The final checks use the original conic, so no claim of minimality or assumption about LLL quality is needed.
