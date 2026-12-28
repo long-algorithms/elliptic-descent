@@ -1,6 +1,6 @@
 # Fisher 16 · Explicit point, tangent and rank-two transfer
 
-On the [soluble section](PLANE16.md) of the first fixed quadric we now have an [explicit point](point16.json). The largest coordinate coefficient has 2,130 bits. This is an auxiliary point over $M$, not a rational twist point. The [transferred matrix](rank_two16.json) passes the factorization and disjointness tests. The remaining normalization is a norm equation. No rank, priority or ninth-sign claim follows.
+On the [soluble section](PLANE16.md) of the first fixed quadric we now have an [explicit point](point16.json). The largest coordinate coefficient has 2,130 bits. This is an auxiliary point over $M$, not a rational twist point. The [transferred matrix](rank_two16.json) passes the factorization and disjointness tests. The [normalizing norm equation](NORM16.md) is now solved. No rank, priority or ninth-sign claim follows.
 
 ## Direct verification
 
