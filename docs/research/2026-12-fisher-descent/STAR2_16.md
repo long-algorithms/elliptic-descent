@@ -31,3 +31,5 @@ cmp star2_replay16.json star2_16.json
 ## Remaining scalar
 
 On the eighth covering take $b_Z$ from the model identity $b_Z^2=2f/\alpha$. To descend to $L$ we still need a scalar $\mu$ with $2\beta N_{M/L}(\mu)=\alpha$. Then $\mu h=x_0+ey_0$ has norm $(S/b_Z)^2$ and $x_0+S/b_Z$ represents its geometric squareclass up to a constant. This identity does not yet determine a scalar, the subsequent quadratic descent or the ninth sign. No analytic hypothesis enters the product check.
+
+[Both scalar norms and the quartic-field representative](DESCEND2_16.md) are now verified.
