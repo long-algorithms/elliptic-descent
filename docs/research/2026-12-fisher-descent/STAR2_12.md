@@ -47,3 +47,5 @@ $$
 $$
 
 descends the geometric squareclass to $L$ on that covering. This implication alone does not verify such an $\eta$. The subsequent descent to $K$, vertical support and ninth sign are open. No BSD assumption or new rank claim enters the identity.
+
+[Both scalar norms and the resulting quartic-field function](DESCEND2_12.md) are now verified.

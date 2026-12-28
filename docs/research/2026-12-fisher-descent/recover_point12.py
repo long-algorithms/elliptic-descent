@@ -56,7 +56,9 @@ def solve(A, auxiliary="section_aux12"):
     G = p.matrix(3, 3, [int(x) for x in A.entries()])
     adj = Z(G.matadjoint().python())
     C = Z([row + [0] for row in adj.tolist()] + [[0, 0, 0, d]])
-    extras = [int(x) for x in read(auxiliary)]
+    extras = [
+        int(x) for x in (read(auxiliary) if isinstance(auxiliary, str) else auxiliary)
+    ]
     added = []
     try:
         for l in extras:
