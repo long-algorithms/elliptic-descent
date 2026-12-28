@@ -1,0 +1,3 @@
+942 models, 942 matching PARI upper and lower bounds
+1224 odd-prime torsion-line checks
+Singular inputs rejected. Scaling and dual invariance passed.
