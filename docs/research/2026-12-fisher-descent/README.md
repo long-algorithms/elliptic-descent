@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[A soluble octic conic for entry 16](SOLUBLE8.md).** An explicit lattice extension removes a 5528-bit factor. All local checks pass unconditionally. Explicit point extraction remains open.
+
 **[Two replacement octic conics](REPLACEMENTS.md).** Entry 12 has a real obstruction. Entry 16 passes 29 places with a 4883-bit composite remaining in the support bound.
 
 **[Entry 12, trial 424](COVER12.md).** Two independent split primes exclude the next maximal isotropic space at every rational parameter of this line.
