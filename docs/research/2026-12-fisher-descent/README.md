@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Quadratic norm reduction](RELATIVE_NORM.md).** When the norm radicand comes from the preceding field, one conic and one four-variable quadratic form in that field suffice. The reconstruction code checks the result.
+
 **[Two-parameter rank-two lifting](RANK_TWO_LIFT.md).** The cubic Schur equations let us lift a transverse matrix solution by doubling precision. This is the lifting step used on the second model of Fisher 16.
 
 **[A soluble octic conic for entry 16](SOLUBLE8.md).** An explicit lattice extension removes a 5528-bit factor. All local checks pass unconditionally. An explicit point was subsequently recovered. The eleventh sign remains open.
