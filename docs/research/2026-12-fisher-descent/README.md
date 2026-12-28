@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Eleventh pairing inputs](ELEVEN.md).** Both second 4-coverings have passed the equation, Kummer orientation and local checks. The mixed pairing on the existing 16-covering and the new 4-covering still needs evaluation.
+
 **[Reduced models and marked point search](JETS.md).** The projected height searches on all four marked lifts reached 3 × 10²⁰ for row 12 and 2 × 10²⁰ for row 16 without a point. Both ranks remain open.
 
 **[Quartic point search](BOXES.md).** An independent C++ sieve and PARI agree on 18 quartics through parameter height one million. All hits map to rational 2-torsion.

@@ -6,7 +6,7 @@ import json
 from math import isqrt
 from pathlib import Path
 
-from cypari import pari as P
+from quadratic_descent import pari as P
 
 from quadratic_descent import (
     Local,
@@ -42,9 +42,9 @@ def integral(M):
     return M / M.content()
 
 
-def unpack(Q, U, A, B):
+def unpack(Q, U, A, B, translated=False):
     # W-theta Q is square up to a constant, recover the two-dimensional pencil.
-    W = [4 * u - (A - 1) // 3 * q for q, u in zip(Q, U)]
+    W = U if translated else [4 * u - (A - 1) // 3 * q for q, u in zip(Q, U)]
     C = A * A - 4 * B
     theta = (P(f"Mod(t,t^2-{C})") - A) / 2
     h = [u - theta * q for q, u in zip(Q, W)]
@@ -138,9 +138,15 @@ def local3(Q, pair, R, p, x, y, prec=140):
 
 def step3(E, j):
     """Parametrize the conic and retain the possible projective scale factors."""
-    A, B = model(E["curve"])
-    Q, U, V = E["forms"][j]
-    alpha, pair, H = unpack(Q, U, A, B)
+    translated = E.get("translated", False)
+    if translated:
+        from check_four import model as translated_model
+        A, B = translated_model(E["curve"])
+        Q, U = E["forms"][j]
+    else:
+        A, B = model(E["curve"])
+        Q, U, V = E["forms"][j]
+    alpha, pair, H = unpack(Q, U, A, B, translated)
     R = params(H)
     S = slist(A, B)
     for k in (int(R.matdet()), int(P.Pol(pair[0]).polresultant(P.Pol(pair[1])))):
@@ -288,6 +294,11 @@ def padlabel(u, p):
 def samples(Q, p, seed):
     yield tuple(seed)
     if not p:
+        yield 0, 1
+        # Probe both sides of each real root for disconnected real loci.
+        for u in P.Pol(Q).polrootsreal():
+            for s in (-1, 1):
+                yield int((u * 10**50).floor()) + s, 10**50
         return
     for x in range(-15, 16):
         yield x, 1
@@ -315,7 +326,6 @@ def samples(Q, p, seed):
 
 def reps(E, j, pair, R, S, sol):
     """Realize every required local scale by a point on the binary quartic."""
-    A, B = model(E["curve"])
     Q = E["forms"][j][0]
     data = {}
     for p in S:

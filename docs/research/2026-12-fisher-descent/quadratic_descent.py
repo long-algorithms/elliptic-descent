@@ -1,12 +1,19 @@
 """Exact upper bounds on rank for y^2=x(x^2+A*x+B) with one rational point of order two.
 
-The arithmetic engine is cypari. There is no number-field class-group step.
+The arithmetic engine is PARI. There is no number-field class-group step.
 """
 
 from functools import lru_cache
 from math import gcd, isqrt, prod
 
-from cypari import pari
+try:
+    from cypari import pari
+except ModuleNotFoundError as exc:
+    if exc.name != "cypari":
+        raise
+    from cypari2 import Pari
+
+    pari = Pari()
 
 
 @lru_cache(maxsize=20000)

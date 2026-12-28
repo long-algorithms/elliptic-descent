@@ -83,7 +83,7 @@ def lift(f, g, v, p, n):
     return w
 
 
-def finite(F, G, p):
+def finite(F, G, p, via_leaves=None):
     def visit(f, g, V, d):
         v = next(residual(f, g, p, True), None)
         if v:
@@ -116,7 +116,9 @@ def finite(F, G, p):
                     if z:
                         return z
 
-    if p in [23, 31, 163, 2801, 5059]:
+    if via_leaves is None:
+        via_leaves = p in [23, 31, 163, 2801, 5059]
+    if via_leaves:
         for V in leaves(F, G, p):
             z = visit(*step(F, G, V), V, 0)
             if z:
