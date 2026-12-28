@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[A further 406-bit index on 16](ISO11.md).** Common totally isotropic subspaces give verified enlargements at 14 odd primes, including 12 directions at 53. No global zero follows.
+
 **[Shorter equations and exact residual index on 16](DUAL11.md).** The largest polar entry fell from 3,575 to 2,062 bits. All sixteen reverse identities passed. The remaining polar quotient has an explicit direct sum description and a 76,915-bit order.
 
 **[Entry 12 determinant and entry 16 lattice](BLOCK11.md).** The original second pencil on 12 now gives an exact determinant match. An independent calculation verified five evaluations and the paired determinant. For 16, compression of 1,024 rows to 64 and a lattice enlargement of 47,083-bit index passed direct checks on all sixteen forms.
