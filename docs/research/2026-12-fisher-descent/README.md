@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Model-two coordinate swap and scale](ALIGNED11.md).** The denominator identities passed all twelve exact fibre checks. The two eighth scales give the same multiplier square class on each row. The entry 16 second fixed quadric now has sixteen rational equations in 64 variables.
+
 **[Second pencils and conjugation tests](PAIRED11.md).** Entry 16 has a compact second pencil and a checked determinant match. Only one of the four conjugations survived the residue tests on each row. They differ between rows.
 
 **[Entry 12 auxiliary point and rank-two transfer](POINT11.md).** An explicit octic point on the first fixed quadric gives a verified tangent. Its transferred square has rank two. Both rows have locally verified ternary sections. [The corrected conic now has an explicit point](HALFNORM11.md). The first half-function is available over the octic field. Both eleventh signs remain open.
