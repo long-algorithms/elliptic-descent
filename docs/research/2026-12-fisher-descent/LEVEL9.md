@@ -2,6 +2,10 @@
 
 27 December 2026
 
+**Updated status** · [Entry 12 gives sign +1 and four marked lifts](recovery12/MARKED32.md). For entry 16 [the first function is rational](TRACE16.md) and [the second auxiliary quadric is soluble](ISOTROPY16.md). The [scale transport](TRANSPORT.md) works for both rows.
+
+## Original calculation before the marked lifts
+
 **28 December update.** [Entry 12 now has a first half-divisor over a quadratic field on the seventh cover](STAR12.md). The remaining descent and companion are open.
 
 **Both marked ninth signs are open.** The [rank-five record](https://web.math.pmf.unizg.hr/~duje/tors/torsquad.html) stands. In each row the [16-covering](FOUR.md) $x_8$ lies above $\alpha$. A ninth lift exists, but a tenth lift above $x_8$ is undecided. No point of infinite order on either twist is claimed. All completed results below are algebraic.
