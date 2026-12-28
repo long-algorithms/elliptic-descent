@@ -47,3 +47,5 @@ python3 recover_descend2_16.py
 [Direct verification](descend2_16.py) checks the original constant for both scales. [Independent substitution](audit_descend2_16.py) implements the involution by polynomial substitution in a primitive octic generator and rejects all 16 single-coordinate increments to the two witnesses. [Local checks](scalar2_16.py) reassemble the relevant principal ideals, certify the rational primes and verify 58 places over 22 primes for each scale. At odd places a residue power test checks the Hilbert symbol independently. At the two real places $r$ is positive and $2B/\alpha$ is positive by its trace and norm. [Reconstruction](recover_descend2_16.py) reproduced both witnesses exactly here. A different conic solution can change the representatives.
 
 No BSD or GRH assumption enters these identities. The remaining descent, vertical corrections and ninth sign still require verification. These are auxiliary solutions and give no new rank bound.
+
+[The quadratic descent](BAR2_16.md) has since been verified.
