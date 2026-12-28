@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Entry 12 compact second pencil](PROJECT11.md).** A staged projection method produced the same compact pencil by two paths. Independent checks passed for the sections, base divisor, even and mixed terms, determinant and all 33,280 rational coefficients.
+
 **[Local maximality outside two bases on entry 16](MAXLOCAL11.md).** Further integral enlargements are excluded except possibly at primes dividing the two large cube roots. This concerns the chosen lattice in the auxiliary quadric.
 
 **[A further 406-bit index on 16](ISO11.md).** Common totally isotropic subspaces give verified enlargements at 14 odd primes, including 12 directions at 53. No global zero follows.
