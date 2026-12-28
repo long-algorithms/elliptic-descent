@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Reduced models and marked point search](JETS.md).** The projected height searches on all four marked lifts reached 3 × 10²⁰ for row 12 and 2 × 10²⁰ for row 16 without a point. Both ranks remain open.
+
 **[Quartic point search](BOXES.md).** An independent C++ sieve and PARI agree on 18 quartics through parameter height one million. All hits map to rational 2-torsion.
 
 **[5-isogeny check](ODD.md).** Both twists have forward and dual Selmer dimensions 0 and 6. The quotient curves have at least four dimensions of 5-torsion in their Tate–Shafarevich groups.
