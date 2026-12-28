@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Second pencils and conjugation tests](PAIRED11.md).** Entry 16 has a compact second pencil and a checked determinant match. Only one of the four conjugations survived the residue tests on each row. They differ between rows.
+
 **[Entry 12 auxiliary point and rank-two transfer](POINT11.md).** An explicit octic point on the first fixed quadric gives a verified tangent. Its transferred square has rank two. Both rows have locally verified ternary sections. [The corrected conic now has an explicit point](HALFNORM11.md). The first half-function is available over the octic field. Both eleventh signs remain open.
 
 **[Four half systems for the eleventh pairing](PENCILS11.md).** All four quartic models passed finite checks. The first fixed quadric for each twist now has an equivalent system of eight rational equations with matrix entries of at most 99 and 74 bits respectively. Both signs remain open.
