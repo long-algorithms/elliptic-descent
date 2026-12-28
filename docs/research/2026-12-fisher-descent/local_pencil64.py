@@ -15,7 +15,7 @@ def hasse(G, p):
         while x % p == 0:
             e += 1
             x //= p
-        return x % p * p ** (e % 2)
+        return x % (8 if p == 2 else p) * p ** (e % 2)
 
     diag = [red(x * y) for x, y in zip(minors, minors[1:])]
     return prod(int(gp.hilbert(x, y, p)) for x, y in combinations(diag, 2))
