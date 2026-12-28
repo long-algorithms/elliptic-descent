@@ -1,6 +1,6 @@
 # Higher descent on quadratic twists of rank-four curves
 
-**[Entry 12 auxiliary point and rank-two transfer](POINT11.md).** An explicit octic point on the first fixed quadric gives a verified tangent. Its transferred square has rank two. Both rows have locally verified ternary sections. The norm equation and eleventh signs remain open.
+**[Entry 12 auxiliary point and rank-two transfer](POINT11.md).** An explicit octic point on the first fixed quadric gives a verified tangent. Its transferred square has rank two. Both rows have locally verified ternary sections. The corrected norm conic has a point by local solubility. Its reduced equations have 91-bit coefficients at most in this run. Explicit recovery and both eleventh signs remain open.
 
 **[Four half systems for the eleventh pairing](PENCILS11.md).** All four quartic models passed finite checks. The first fixed quadric for each twist now has an equivalent system of eight rational equations with matrix entries of at most 99 and 74 bits respectively. Both signs remain open.
 

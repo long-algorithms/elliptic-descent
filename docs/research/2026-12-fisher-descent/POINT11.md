@@ -60,7 +60,50 @@ $$
 $$
 The eight linear equations leave two parameters. Linearizing the ten third minors in their nonconstant monomials recovers the parameters at the eight embeddings above 647. Reconstruction used $647^{2048}$. [checklift11.py](checklift11.py) verifies all eight identities in characteristic zero on the unreduced product table, using instead the congruence on the two coefficient matrices. It also verifies the Schur complement is zero with a nonsingular leading block. For $a=R_{00}, b=R_{01}, c=R_{11}$, the squareclass of $b^2-ac$ agrees with that of the discriminant $(r+uz)^2-4(s+uhz)$ in the fixed-parameter check. The projective kernel line misses the quartic by a nonzero binary resultant modulo 647. The generated file is in lexicographic upper triangle order, counting each off-diagonal entry once.
 
-The next norm equation is $a x^2+2bxy+c y^2=t^2$ with $t\ne0$. A solution is needed for the tangent normalization. The other branch, field descent, class checks and local evaluations are still required. The auxiliary point cannot be counted as a point on the elliptic twist.
+## Correction to the tangent normalization
+
+The unscaled conic proposed in the first version is **insoluble**. The rank and product checks above are unchanged. The two product tables use different denominators, so a scalar must be restored before solving for a norm.
+
+Let $P=A+B$ and $J_0=\lambda(\xi)+\lambda'(\xi')$ as in [the earlier half-section](HALVES9.md), so $h_{0,M}=P/J_0$. Star acts on coefficients in $M/L$ and fixes the two original coordinate blocks and $J_0$. The sign between the blocks is fixed by the cross product there. No extension of star to an automorphism of $N$ is used. For the four sections $\ell_i$ after the change of basis, the tables represent $\ell_i\ell_j/P$ and $\ell_i^*\ell_j^*/P^*$. Therefore on $X$
+$$
+ R(\ell)=\frac{P}{P^*}\left(\sum_i\gamma_i\ell_i^*\right)^2.
+$$
+
+Use $\eta$ from the **multiplier** field in [star_12.json](star_12.json), and set $\kappa=\eta\eta^*\in L^\times$. This is unrelated to the Selmer argument. The [scalar and polynomial checks](star_check.py) and the formulas in [trace12.py](trace12.py) give
+$$
+ \kappa\frac{P P^*}{J_0^2}=B'^2 u^2,\qquad
+ u^2=\frac{D_1}{s_7 D_0},\qquad s_7=-638958524646.
+$$
+Here $B'$ is the variable called **B** in the return of **half**, and $D_0,D_1$ are the content-normalized sections there, independent of the pencil discriminant notation. Indeed the two quantities $U,V$ of [the seventh check](check_seven.py) are $vD_1,vD_0$. Thus $u$ is defined on the chosen seventh cover. In particular
+$$
+ \kappa P/P^*=\left(\frac{\kappa P}{J_0 B' u}\right)^2.
+$$
+This identity holds on the cover, without asserting the ratio is a square on $X$.
+
+The corrected conic over $N$ is
+$$
+ \boxed{\kappa(a x^2+2bxy+c y^2)=t^2.}
+$$
+It has a point by Hasse–Minkowski. At each completion of $N$ take a point on the seventh cover, using its local solubility over the underlying rational completion. Smoothness lets us avoid the finite exceptional loci, including the zero divisor of the nonzero tangent section. The above identities represent a nonzero square by $\kappa R$. To pass to two variables, project along the radical onto the first two coordinates using the inverse leading block. This preserves the value since the Schur complement vanishes. Finally a smooth conic with a point over the infinite field $N$ has points away from $t=0$. We still need an **explicit** such point.
+
+### Local falsification of the old equation
+
+[scale11.py](scale11.py) lifts the four simple degree-one embeddings at $p=442499$ to precision $p^{12}$, clearing rational denominators before extracting unit parts. Write $d=b^2-ac$. Completing the square gives the local test $(a,d)$ for the old equation and $(\kappa a,d)$ for the corrected one. All four have $\sqrt k=367696\bmod p$ and $v_p(\kappa)=1$.
+
+| $e$ mod $p$ | $z$ mod $p$ | $v_p(a)$ | $v_p(d)$ | Old | Corrected |
+|---:|---:|---:|---:|---:|---:|
+| 23738 | 56016 | 1 | 2 | +1 | +1 |
+| 23738 | 386483 | 1 | 2 | −1 | +1 |
+| 418761 | 202070 | −1 | −2 | +1 | +1 |
+| 418761 | 240429 | −1 | −2 | −1 | +1 |
+
+### Small equations for point recovery
+
+[scaled_conic11.py](scaled_conic11.py) projects the four standard vectors along the radical and takes the lattice spanned by their order multiples in $N^2$. Use the order itself for the third variable. After changing the value basis, simultaneous lattice enlargements as in [the pencil computation](PENCILS11.md) reduce the maximum entry size from 3,619 to 91 bits on this run. The result is eight symmetric integral matrices of size 24. No prime factorization of the large composite moduli is required.
+
+[audit_conic11.py](audit_conic11.py) independently uses $\kappa=c_{\rm star}j/\operatorname{contents}()$ and the uncompressed field tower. It checks all eight congruences of matrices over the rationals and both changes of basis for invertibility. For a rational row vector $w$ annihilating the reduced forms, the three consecutive eight-coordinate blocks of $wT$ give $(x,y,t)$ in the original tower. The matrix $T$ is called **T** in that verifier.
+
+The other branch, field descent, class checks and local evaluations are still required. The auxiliary point cannot be counted as a point on the elliptic twist.
 
 ## Reproduction
 
@@ -82,7 +125,12 @@ python quartic11.py 12 0
 python short11.py 12 0
 python lift11.py
 python checklift11.py
-sha256sum rank11_12.json
+python check_seven.py 12
+python star_check.py
+python scale11.py
+python scaled_conic11.py
+python audit_conic11.py
+sha256sum rank11_12.json scred11.json
 ~~~
 
-The last hash here was **2e4fb03f5703a43b802f2102e04fffdbbd3003e70f424dd45fbe1dbdc0128dcd**. In the tested environment recovery reproduced the stored point and the rank-two transfer byte for byte in a separate directory. The optional discovery commands are **python reduction11.py 12** then **python section_search11.py 12**, and similarly for 16. PARI and lattice basis choices can differ across versions. Use a separate working directory for alternate outputs. For reproducibility, the point check and local section checks do not require cypari2.
+The hash of **scred11.json** was **755da51a5b57d93dfa7538b2053ab4baa4b893b6624cbf95caf1c0d82a4ecc0a**. The hash of **rank11_12.json** was **2e4fb03f5703a43b802f2102e04fffdbbd3003e70f424dd45fbe1dbdc0128dcd**. In the tested environment recovery reproduced the stored point and the rank-two transfer byte for byte in a separate directory. The optional discovery commands are **python reduction11.py 12** then **python section_search11.py 12**, and similarly for 16. PARI and lattice basis choices can differ across versions. Use a separate working directory for alternate outputs. For reproducibility, the point check and local section checks do not require cypari2.
