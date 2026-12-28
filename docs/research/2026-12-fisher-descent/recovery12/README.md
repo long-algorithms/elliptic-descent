@@ -22,3 +22,5 @@ The last script tests the stored branches, two normalizations per scale and four
 ## Lifting to 32
 
 [The local equations and affine solver](LIFTS12.md) can be checked without the two missing files. Supplying the actual marked input to the solver still requires replay of the steps above.
+
+[Local audit for both entries](AUDIT_LIFTS.md) includes the entry 16 base system and the two-row elimination at the four residual primes of entry 12.

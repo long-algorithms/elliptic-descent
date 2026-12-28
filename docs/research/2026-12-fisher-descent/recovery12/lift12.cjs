@@ -1,14 +1,24 @@
-// Exact entry-12 Kummer quotient and affine solver. No third-party modules.
+// Exact Fisher 12 and 16 Kummer quotient and affine solver. No third-party modules.
 "use strict";
 
-function verifySystem(certificate) {
+function verifySystem(certificate,entry=12) {
+if(entry!==12 && entry!==16) throw Error("unknown row");
+const other=entry===16;
+const omitted=other?5981n:203659n;
 const conics=Object.fromEntries(certificate.norms.map(([n,...v])=>[n,v]));
 const probes=certificate.probes;
 
 // Rational square labels, Hilbert symbols and norm-space elimination.
 const b=(()=>{
-let D=828680528299n,A=31152068639481178847300780133884584n,B=117533315434626004468570673570638487670653258457679768581125850000n,C=A*A-4n*B;
-let S=[0,2,3,5,7,13,19,29,43,73,89,251,401,23059,203659].map(BigInt);
+let [D,A,B,S]=other?
+  [288950584484881n,2682066539275778964111905098277123161n,
+   5421473697791115239050478669166393799974000144027411559510486886400000n,
+   [0,2,3,5,7,11,17,23,47,59,61,89,139,2069,5981,442271]]:
+  [828680528299n,31152068639481178847300780133884584n,
+   117533315434626004468570673570638487670653258457679768581125850000n,
+   [0,2,3,5,7,13,19,29,43,73,89,251,401,23059,203659]];
+S=S.map(BigInt);
+const C=A*A-4n*B;
 function assert(b,msg="assert"){if(!b) throw Error(msg)}
 function sqrt(x){assert(x>=0n); if(x<=1n)return x; let t=1n<<BigInt((x.toString(2).length+1)>>1);while(1){let v=(t+x/t)>>1n;if(t<=v)return t;t=v}}
 let R=sqrt(C/D);assert(R*R*D==C)
@@ -60,7 +70,7 @@ function square(g,p){let [a,b]=g;let n=norm(g);assert(n)
  assert(val(w,p)<=Math.min(val(a,p),e)+(p==2n?1:0))
  return !label(2n*w,p)||!label(2n*w*D,p)}
 function globals(P){
- return [[-1n,0n],...P.slice(1).filter(p=>p!==203659n).map(p=>[p,0n]),...norms(P).map(n=>G[n].slice(0,2).map(BigInt))]}
+ return [[-1n,0n],...P.slice(1).filter(p=>p!==omitted).map(p=>[p,0n]),...norms(P).map(n=>G[n].slice(0,2).map(BigInt))]}
 function target(p){return !p?1:1+Number(!label(D,p))+Number(p===2n)}
 function kum(z){return [2n*(z+A),-2n*R]}
 function matrix(P,w){let gs=globals(P),rows=P.flatMap(p=>w[p].map(z=>[p,kum(BigInt(z))]))
@@ -85,7 +95,7 @@ const app=(function(b,a,m,W,conics) {
 const {A,B,C,D,R,S,label,assert,hil,abs,norms,kernel,val,gcd,sqrt,mod,pow,rad,inv}=b
 const {kum,coord,square,globals,target,mul,norm,matrix}=a
 const {transpose,splitSquare,product}=m
-const extras=[25793,1780201,51721,17669]
+const extras=other?[]:[25793,1780201,51721,17669]
 const hex=x=>x.toString(16)
 const masks=cs=>cs.map(hex)
 function parity(s) {
@@ -150,7 +160,7 @@ function check(z) {
     }
     assert(u===1n)
   }
-  assert(A*A-4n*B===D*R*R&&D%4n===3n&&D%203659n===0n)
+  assert(A*A-4n*B===D*R*R&&D%omitted===0n)
   for(const n of norms(P)){
     let [x,y,t]=conics[n].map(BigInt)
     assert(gcd(x,y)===1n&&x*x-D*y*y===n*t*t&&t!==0n)
@@ -167,18 +177,18 @@ function check(z) {
     const pairingRows=basis.map(h=>G.reduceRight((v,g)=>2n*v+BigInt(coord(g,h,p)),0n))
     assert(!kernel(pairingRows).length,"local codimension")
   }
-  assert(cols.length===rows.length&&cols.length===(P.length===S.length?24:26))
+  assert(cols.length===rows.length&&cols.length===(other?25:P.length===S.length?24:26))
   assert(kernel(cols).length===3&&kernel(transpose(cols,rows.length)).length===3)
   assert(left.length===3&&right.length===3&&!kernel(left).length&&!kernel(right).length)
   for(let i=0;i<3;i++){
     const s=right[i],g=product(G,s)
     assert(!cols.reduce((v,h,k)=>v^((s>>BigInt(k)&1n)?h:0n),0n))
     assert(cols.every(c=>!parity(left[i]&c)))
-    let d0=[B,-2807n,-6571815n][i]
+    let d0=(other?[B,1226417483n,26093989n]:[B,-2807n,-6571815n])[i]
     const r=norm(g)*d0
     assert(r>0n&&sqrt(r)**2n===r)
     if(i===0)assert(splitSquare(mul(g,[2n*A,-2n*R])))
-    if(i===2)assert(splitSquare(mul(g,[818677172n,-7654n])))
+    if(i===2)assert(splitSquare(mul(g,other?[563838205569626603n,-11277025958n]:[818677172n,-7654n])))
   }
   for(const g of G){
     const t=encoding(P,Object.fromEntries(P.map(p=>[p,g])))
@@ -193,7 +203,7 @@ function system(extra=0) {
   const G=globals(P)
   const {cols,rows,rel}=matrix(P,W)
   assert(rel.length===3,"unexpected kernel dimension")
-  const right=[rel[0]^rel[1]^rel[2],rel[1],rel[2]]
+  const right=[rel[0]^rel[1]^rel[2],other?rel[0]^rel[2]:rel[1],rel[2]]
   const left=right.map(s=>{
     let mask=0n,i=0n
     const g=product(G,s)
@@ -239,8 +249,8 @@ b.assert(JSON.stringify(app.table())===JSON.stringify(certificate),"certificate 
 return {app,b,a,m};
 }
 
-function audit(certificate) {
-  const {app,b,a,m}=verifySystem(certificate);
+function audit(certificate,entry=12) {
+  const {app,b,a,m}=verifySystem(certificate,entry);
   let branches=0, membership=0, flips=[];
   for(const row of certificate.systems) {
     const h=app.system(row.extra), gs=h.G;
@@ -273,8 +283,8 @@ function audit(certificate) {
 // Input is one pair of decimal integer strings per place. For finite
 // approximations the caller must certify both coefficients up to squareclass.
 // At infinity a pair with the correct two signs suffices.
-function solveValues(certificate,extra,input) {
-  const {app,b,a}=verifySystem(certificate);
+function solveValues(certificate,extra,input,entry=12) {
+  const {app,b,a}=verifySystem(certificate,entry);
   b.assert(Number.isSafeInteger(extra));
   const h=app.system(extra), values={};
   for(const p of h.P) {
