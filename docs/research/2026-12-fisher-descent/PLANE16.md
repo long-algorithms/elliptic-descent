@@ -38,3 +38,11 @@ At every other finite place the ternary matrix is integral and unimodular in odd
 ## Search details
 
 In the family $x_1=(n/m)x_0$ one of the real conditions is very narrow. Use rational approximations to $2069$ times the decimal $0.411965997167223427171781512754889221470034$ with denominator bounds $10^{22}$ and $10^{21}$. Multiply each denominator by 2069 to obtain candidate pairs $(m,n)$. The displayed pair is the first plus 23 times the second. The multiple of 2069 was chosen from local trials. The prime cofactor filter reduces the cost of proving there are no other bad places. The decimals only guide discovery. No real sign in the proof is inferred from rounded roots.
+
+## Constructive reduction
+
+The [six-space](space16.json) supplies a separate starting point for constructing coordinates. Run `python3 space16.py` with FLINT installed. Put $P=H/D$. In the order $1,e,r,re$ take the six rows $Y$ given in blocks of three. [The checker](space16.py) verifies they are independent over the rationals. All entries of $YPY^t$ have zero $re$ coefficient. The matrix of their $e$ coefficients, made primitive integral by positive scaling, has signature $(3,3)$ and negative square determinant of absolute bit length 6170.
+
+To generate the space, extract the $re$ coefficient on twelve rational coordinates. Split off hyperbolic planes, each time solving on the orthogonal quotient and saturating the lifted isotropic lattice. The original determinant had absolute bit length 16305. Its support was covered by the finite primes above. Different rational isotropic spaces give different restrictions.
+
+A rational totally isotropic three-space for the second matrix would give three rows over which the restricted coefficients belong to $L$. One must still check independence over $M$ and solve the resulting conic. The six-dimensional form's signature and determinant alone do not settle rational splitting. The first solve attempt on this second matrix did not produce coordinates. This construction is optional for the existence proof above.
