@@ -1,6 +1,6 @@
 # An explicit conic over the octic subfield for Fisher entry 16
 
-**Result.** On [section 69](SECTION64.md) the [integer map](octic_plane_16_32.json) embeds a three-dimensional vector space over the octic subfield $L$ of the original degree-sixteen field. The original pairing on this subspace has values in a single $L$-line and is nondegenerate. This gives a conic over $L$. An $L$-point would give a point on the original section. We have not established local or global solubility of this new conic. The map does not imply a twist point, pairing sign or additional rank.
+**Result.** On [section 69](SECTION64.md) the [integer map](octic_plane_16_32.json) embeds a three-dimensional vector space over the octic subfield $L$ of the original degree-sixteen field. The original pairing on this subspace has values in a single $L$-line and is nondegenerate. This gives a conic over $L$. An $L$-point would give a point on the original section. [Subsequent local checks](OCTIC_LOCAL.md) exclude points on this particular conic. The map does not imply a twist point, pairing sign or additional rank.
 
 ## Direct proof from the small archive
 
@@ -29,7 +29,7 @@ Two searches of 30,000 reflection trials did not produce the next space. The dir
 
 At either place of $k$ above such a prime the form is similar to $H$ over $\mathbb Q_p$. It cannot contain a three-dimensional totally isotropic $k$-space. These failures concern these specific twelve-dimensional spans. They do not exclude the whole family or individual points.
 
-Entry 16 trial 32 succeeded at reflection index 6. Taking the quartic and then octic span produced the archived map. The direct audit verifies its final identities without requiring the search path. The next task is an octic local audit, including primes from the restricted polar index. A rational scalar restriction alone cannot decide the octic conic's solubility.
+Entry 16 trial 32 succeeded at reflection index 6. Taking the quartic and then octic span produced the archived map. The direct audit verifies its final identities without requiring the search path. The [octic local audit](OCTIC_LOCAL.md) found obstructions at five places. A rational scalar restriction alone cannot decide the octic conic's solubility.
 
 ## Replay
 
