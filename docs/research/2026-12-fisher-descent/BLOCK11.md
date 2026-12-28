@@ -8,7 +8,7 @@ g^2D=\tau(v),\qquad
 \det((-\tau(h)+gz)H^\tau+J^\tau)
 =(R+zS)^2((r+z)^2-4(s+hz))\ne 0,\qquad z^2=D.
 $$
-The square-root convention of **paired11.py** gave the positive branch. The largest component size reported for the witnesses is 772,720 bits. The place above 67 proves $D$ nonsquare for these coordinates. The generating program checked both equations, including a full determinant evaluation. A separate five-evaluation interpolation audit on the raw data is still pending at this checkpoint.
+The square-root convention of **paired11.py** gave the positive branch. The largest component size reported for the witnesses is 772,720 bits. The place above 67 proves $D$ nonsquare for these coordinates. The generating program checked both equations, including a full determinant evaluation. The separate [interpolation audit](audit_paired11.py) passed on the raw data. It uses complementary minors to compute the determinant at the five distinct parameters $-2,-1,0,1,2$. This determines the degree-at-most-four polynomial. It also checked the equation for $g$, the nonzero discriminant product and the paired determinant in the quadratic extension directly. The calculation uses a different determinant expansion from the generator and shares its field arithmetic.
 
 These equalities only settle the choice of fixed member and determinant class. We still need isotropy, the tangent transfer, the scalar norm, and a divisor and local pairing check. The determinant identity gives no new rational point on the twist.
 
@@ -54,7 +54,7 @@ In this run $M$ has 6,328 bits and the exact index has 47,083 bits. Of 27 small 
 
 An initial trial changed the cumulative basis to Hermite form between steps without carrying the corresponding change to the polar matrices. Both direct checks rejected that trial. The current version keeps the product in order until the local steps are complete. The rejected file is excluded.
 
-The index measures lattice enlargement. It is neither a rank bound nor a coefficient reduction guarantee. We have no maximality assertion, no point from this step and no eleventh sign. No BSD or RH assumption is used in these calculations.
+See [DUAL11](DUAL11.md) for the subsequent basis reduction and exact polar quotient. The index measures lattice enlargement. It is neither a rank bound nor a coefficient reduction guarantee. We have no maximality assertion, no point from this step and no eleventh sign. No BSD or RH assumption is used in these calculations.
 
 ## Replay
 
