@@ -5,7 +5,7 @@ $$
  x_0=mz,\quad x_1=nz,\quad x_2=u,\quad x_3=v,\qquad
  (m,n)=(22682697053963771572421418,9344499910278226296575941)
 $$
-is a smooth conic with an $M$-point. This proves existence of a tangent on the pencil member. The coordinates of a point, transfer of the tangent, the ninth pairing and the twist rank remain open. No analytic or finiteness hypothesis is used.
+is a smooth conic with an $M$-point. This proves existence of a tangent on the pencil member. [The point and transferred tangent](TANGENT16.md) have since been constructed. The ninth pairing and twist rank remain open. No analytic or finiteness hypothesis is used.
 
 ## Exact input
 

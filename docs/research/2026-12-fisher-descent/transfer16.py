@@ -1,0 +1,133 @@
+"""Rank-two transfer for entry 16. Use check_transfer16.py for exact verification."""
+from recover_restrictions16 import gp as pa, T, L, M, k, d, read
+from flint import fmpz, fmpq
+from quartic9 import IJ, key
+from itertools import permutations, product
+from math import prod
+from sympy import sqrt_mod,primerange
+import json
+point=[M(L(*z[:2]),L(*z[2:])) for z in read("point16")]
+gam=[sum(x*y for x,y in zip(row,point)) for row in T]
+S=[[L(*z) for z in row] for row in read("pair9_16_0")[0]]
+def reduce(z,p,T):
+    if type(z)==M:return (reduce(z.a,p,T)+T[1]*reduce(z.b,p,T))%p
+    if type(z)==L:return (reduce(z.a,p,T)+T[0]*reduce(z.b,p,T))%p
+    return int(z.numerator)*pow(int(z.denominator),-1,p)%p
+
+def fields(p):
+    for r in sqrt_mod(k,p,all_roots=True):
+        for a in sqrt_mod(reduce(d,p,[r]),p,all_roots=True):
+            yield r,a
+
+def lin(p, T):
+    g = [reduce(x, p, T) for x in gam]
+    return [
+        [(1 + (i != j)) * reduce(r[l], p, T) % p for (i, j), r in zip(IJ, S)]
+        + [
+            sum(
+                (1 + (i != j)) * g[i] * g[j] * reduce(L(r[l].a,-r[l].b), p, T)
+                for (i, j), r in zip(IJ, S)
+            )
+            % p
+        ]
+        for l in range(8)
+    ]
+
+
+mons = [(i, j) for n in range(4) for i in range(n + 1) for j in [n - i]]
+
+
+def minors(A, p):
+    out = []
+    for i, j in IJ:
+        B = [[A[key(k, l)] for l in range(4) if l != j] for k in range(4) if k != i]
+        c = [0] * 10
+        for a in permutations(range(3)):
+            sign = (-1) ** sum(a[x] > a[y] for x in range(3) for y in range(x + 1, 3))
+            for v in product(range(3), repeat=3):
+                c[mons.index((v.count(1), v.count(2)))] += sign * prod(
+                    B[u][a[u]][v[u]] for u in range(3)
+                )
+        out.append([z % p for z in c])
+    return out
+
+
+def solve(A, n, m):
+    A = [row[:] for row in A]
+    for i in range(n):
+        j = next(j for j in range(i, len(A)) if A[j][i] % prime)
+        A[i], A[j] = A[j], A[i]
+        h = pow(A[i][i], -1, m)
+        A[i] = [x * h % m for x in A[i]]
+        for j in range(len(A)):
+            if j != i:
+                u = A[j][i]
+                A[j] = [(x - y * u) % m for x, y in zip(A[j], A[i])]
+    return [row[n:] for row in A[:n]]
+
+
+def root(x, r, m):
+    r = fmpz(r)
+    for _ in range(17):
+        y = (r - (r * r - x) * pow(2 * r, -1, m)) % m
+        if r == y:
+            return r
+        r = y
+    raise ArithmeticError("root did not lift")
+
+
+def lift(t, m):
+    r = root(k, t[0], m)
+    return r, root(reduce(d, m, [r]), t[1], m)
+
+
+def recover(t, m):
+    r, a = lift(t, m)
+    A = lin(m, [r, a])
+    R = solve(A, 8, m)
+    D = [[z, -x % m, -y % m] for x, y, z in R] + [[0, 1, 0], [0, 0, 1]]
+    C = minors(D, m)
+    U = solve([row[1:] + [-row[0]] for row in C], 9, m)
+    i, j = U[1][0], U[0][0]
+    assert all(
+        u[0] == pow(i, v, m) * pow(j, w, m) % m for u, (v, w) in zip(U, mons[1:])
+    )
+    return [1, r, a, a * r % m] + [
+        (x + i * y + j * z) % m for x, y, z in D
+    ]
+
+
+def replay(k):
+    m = fmpz(prime) ** k
+    B = []
+    for t in fields(prime):
+        B.append(recover(t, m))
+    C = solve(B, 4, m)
+
+    def frac(x):
+        y = pa.bestappr(pa.Mod(int(x), int(m)))
+        assert y.type() != "t_VEC"
+        a, b = int(y.numerator()), int(y.denominator())
+        assert (a - x * b) % m == 0
+        return fmpq(a, b)
+
+    R = [[frac(x) for x in row] for row in zip(*C)]
+
+    return [list(map(str, row)) for row in R]
+
+
+
+if __name__=="__main__":
+    if not __debug__:raise RuntimeError("enable assertions")
+    for prime in primerange(1009,4000):
+        try:
+            roots=list(fields(prime))
+            if len(roots)!=4:continue
+            for rt in roots:recover(rt,fmpz(prime))
+        except (ValueError,StopIteration,AssertionError):
+            continue
+        print("prime",prime,flush=True)
+        with open("rank_two16.json","w") as file:
+            json.dump(replay(2048),file)
+        break
+    else:raise ValueError("no prime")

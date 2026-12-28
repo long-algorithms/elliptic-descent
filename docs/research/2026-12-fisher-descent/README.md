@@ -4,7 +4,7 @@
 
 **27 December 2026. Research prototype. The rank record is unchanged.**
 
-**[Ninth pairing and partial 32-descent](LEVEL9.md).** We determine the 32-Selmer groups of the two isogenous quotients and construct 16 explicit 32-covering classes on each original twist. These lie above doubled classes and their translates. For entry 16, [a plane section of the first fixed quadric](PLANE16.md) is everywhere locally soluble and therefore has a point over its quartic coefficient field. Explicit coordinates are still needed. The marked ninth sign remains open.
+**[Ninth pairing and partial 32-descent](LEVEL9.md).** We determine the 32-Selmer groups of the two isogenous quotients and construct 16 explicit 32-covering classes on each original twist. These lie above doubled classes and their translates. For entry 16, [an explicit point and a transferred tangent](TANGENT16.md) are now verified on the auxiliary quadric. The marked ninth sign remains open.
 
 **[Seventh pairings and explicit 16-descent](FOUR.md)** leave only entries 12 and 16 of the [25 rational inputs](SCREEN.md) as rank-six candidates. Entries 3 and 13 have quadratic rank four unconditionally. On each surviving entry two locally soluble scales give one 16-Selmer class above the marked first class. The [nine-row calculation](NINE.md) gives the earlier steps.
 
