@@ -54,3 +54,7 @@ python3 audit_companion12.py
 [The audit](audit_companion12.py) reverses the basis and checks real signs by exact comparisons in the quadratic tower, using the norm when summands have opposite signs. It recomputes cofactors by inversion over the power basis. At the 60 exceptional places with nonsquare determinant, a nonsingular quaternary form is automatically isotropic by local classification. At the 33 with square determinant, it checks the full Hasse invariant against $(-1,-1)_v$, the invariant of two hyperbolic planes. The first script also tests the equivalent ternary symbol on this subset. The explicit local witnesses suffice on their own. The cross-check shares field setup and PARI arithmetic.
 
 [Separate rational restrictions](TERNARY12.md) address the search for coordinates. The existence result above does not imply solubility of a prescribed section, existence of a common point of two quadrics, a ninth sign, or a rank result.
+
+## Coordinate search
+
+[A soluble ternary section over M](SECTION12.md) is now available with an independent last-place check. Global coordinates on that conic remain open.
