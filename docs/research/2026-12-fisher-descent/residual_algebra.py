@@ -52,9 +52,10 @@ def test(m, P, d, cross):
     W = M(R[:d], L)
     assert W * W.inv() == M(eye(d), L)
     print("all forms passed", m.bit_length(), flush=True)
+    return M(R, L) * W.inv()
 
 
-def restrict(F, m, k, cross):
+def restrict(F, m, k, cross, with_kernel=False):
     L = fmpz_mod_ctx(m)
     n = 64 - k
     rng = Random(513 if cross else 1247)
@@ -69,7 +70,7 @@ def restrict(F, m, k, cross):
         T = mod(g, m * m) * U
         assert not any(mod(T, m).entries())
         P += mod(U.transpose() * (T / m), m).tolist()
-    return Z(P)
+    return (Z(P), U) if with_kernel else Z(P)
 
 
 def run(i, cross):

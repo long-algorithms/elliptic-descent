@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Explicit change of equations and variables](JOINT.md).** On entry 16 the largest polar coefficient dropped from 2,054 to 77 bits. All 33,280 original coefficients passed reconstruction. The reduced systems are published as upper triangles.
+
 **[Further enlargements exist on entries 12 and 16](RESIDUAL_ALGEBRA.md).** A rank-six form over a finite algebra guarantees two hyperbolic planes at each of two large bases per entry. The additional indices have 66,403 and 25,123 bits respectively. Explicit generators are still needed.
 
 **[Local maximality outside three bases on entry 12](REDUCE12.md).** The reduced forms have polar entries of at most 5,322 bits. The last enlargement includes a four-dimensional subspace obtained over a quartic finite field. All 33,280 original coefficients were recovered.
