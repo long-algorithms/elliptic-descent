@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[28 December 2026. Descent of the first half-divisor on entry 12](STAR12.md).** Exact identities give the first function over a quadratic field on the seventh covering. The remaining descent and the second companion are open.
+
 **27 December 2026. Research prototype. The rank record is unchanged.**
 
 **[Ninth pairing and partial 32-descent](LEVEL9.md).** We determine the 32-Selmer groups of the two isogenous quotients and construct 16 explicit 32-covering classes on each original twist. These lie above doubled classes and their translates. The two marked ninth signs remain open.

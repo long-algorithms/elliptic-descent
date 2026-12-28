@@ -2,6 +2,8 @@
 
 27 December 2026
 
+**28 December update.** [Entry 12 now has a first half-divisor over a quadratic field on the seventh cover](STAR12.md). The remaining descent and companion are open.
+
 **Both marked ninth signs are open.** The [rank-five record](https://web.math.pmf.unizg.hr/~duje/tors/torsquad.html) stands. In each row the [16-covering](FOUR.md) $x_8$ lies above $\alpha$. A ninth lift exists, but a tenth lift above $x_8$ is undecided. No point of infinite order on either twist is claimed. All completed results below are algebraic.
 
 | Entry | Quadratic radicand | $\mathrm{Sel}_{32}(G)$ for the 2-isogenous quotient | Ninth classes above $x_8$ | Explicit 32-covering classes on $F$ above other fibres |
