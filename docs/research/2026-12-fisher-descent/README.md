@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[All 8-coverings over the second fourth models](ETA8.md).** Both fibres are explicit. The unrestricted coordinate searches on these models reached 5 × 10¹⁰ and 4 × 10¹⁰. Neither found a point.
+
 **[Eleventh pairing inputs](ELEVEN.md).** Both second 4-coverings have passed the equation, Kummer orientation and local checks. The mixed pairing on the existing 16-covering and the new 4-covering still needs evaluation.
 
 **[Reduced models and marked point search](JETS.md).** The projected height searches on all four marked lifts reached 3 × 10²⁰ for row 12 and 2 × 10²⁰ for row 16 without a point. Both ranks remain open.

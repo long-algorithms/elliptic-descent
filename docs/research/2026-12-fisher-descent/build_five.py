@@ -253,12 +253,12 @@ def split(p, A, B, M, D, t, k0, m):
     return p, d, e, u, v, ds
 
 
-def construct(i):
+def construct(i, source=None, vector=None):
     P.setrand(1)
-    s = f"lfour{i}_1.json"
+    s = source if source is not None else f"lfour{i}_1.json"
     E, C, row, lift, info, Q, A, B, M, k0, l0, D, t = getdata(s)
     m = info["classes"][0]
-    p = polar(Q, D, t, POLAR[i])
+    p = polar(Q, D, t, POLAR[i] if vector is None else vector)
     print("plane", len(str(p)), flush=True)
     p, d, e, u, v, ds = split(p, A, B, M, D, t, k0, m)
     print("split", len(str(e)), flush=True)
