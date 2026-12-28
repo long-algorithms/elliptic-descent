@@ -1,6 +1,8 @@
 # Higher descent on quadratic twists of rank-four curves
 
-**[A soluble octic conic for entry 16](SOLUBLE8.md).** An explicit lattice extension removes a 5528-bit factor. All local checks pass unconditionally. Explicit point extraction remains open.
+**[Two-parameter rank-two lifting](RANK_TWO_LIFT.md).** The cubic Schur equations let us lift a transverse matrix solution by doubling precision. This is the lifting step used on the second model of Fisher 16.
+
+**[A soluble octic conic for entry 16](SOLUBLE8.md).** An explicit lattice extension removes a 5528-bit factor. All local checks pass unconditionally. An explicit point was subsequently recovered. The eleventh sign remains open.
 
 **[Two replacement octic conics](REPLACEMENTS.md).** Entry 12 has a real obstruction. Entry 16 passes 29 places with a 4883-bit composite remaining in the support bound.
 

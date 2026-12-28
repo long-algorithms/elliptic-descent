@@ -1,6 +1,6 @@
 # Fisher 16. A soluble octic conic
 
-**Result.** For entry 16, section 69, the [new 24-row restriction](octic_plane_16_100765.json) is a smooth conic over the octic field $L$ and has an $L$-point. This is an unconditional existence result. We have not extracted a point from it. A point here would solve an auxiliary equation needed for higher descent. This is not an elliptic curve point, an eleventh pairing sign or a rank improvement.
+**Result.** For entry 16, section 69, the [new 24-row restriction](octic_plane_16_100765.json) is a smooth conic over the octic field $L$ and has an $L$-point. This is an unconditional existence result. This proof establishes existence. A subsequent calculation extracted an auxiliary point and used [the lifting routine](RANK_TWO_LIFT.md) for the next transfer. This is not an elliptic curve point, an eleventh pairing sign or a rank improvement.
 
 ## Proof and minimal replay
 
