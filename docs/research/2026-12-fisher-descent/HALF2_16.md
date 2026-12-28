@@ -44,4 +44,4 @@ python3 recover_half2_16.py
 
 The [independent audit](audit_half2_16.py) uses only Python rational arithmetic, reduces monomials by the three defining equations and rejects all 24 single-coordinate increments of the primary point. [Recovery](recover_half2_16.py) reproduced the primary coordinates exactly here. A different PARI choice can give a different solution.
 
-Next identify the squareclass of $h_{2,M}h_{2,M}^*$ for the involution negating $e$, then descend through the quartic and quadratic fields on the eighth covering. Neither solution is a point on the elliptic twist.
+[The conjugate product](STAR2_16.md) now identifies the squareclass of $h_{2,M}h_{2,M}^*$ for the involution negating $e$. Next descend through the quartic and quadratic fields on the eighth covering. Neither solution is a point on the elliptic twist.
