@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Soluble conics on both second fixed quadrics](SECTION64.md).** Two checks reduce each global point search to three field variables. The archived maps remove both large auxiliary primes from the polar indices.
+
 **[Both second fixed quadrics have points over their degree-sixteen fields](LOCAL64.md).** Hasse–Minkowski applies after checking all real places and 127 finite places on the two systems. The smallest published equations have 67-bit and 69-bit polar entries. Explicit global points and the eleventh signs remain open.
 
 **[Explicit change of equations and variables](JOINT.md).** The largest polar coefficient dropped from 5,322 to 103 bits on entry 12 and from 2,054 to 77 bits on entry 16. Reconstruction covered all 33,280 original coefficients per entry. The reduced systems are published as upper triangles.
