@@ -27,3 +27,17 @@ After the parent and section audit, with assertions enabled, use the archived op
 python local_pencil64.py 12
 python local_pencil64.py 16
 ~~~
+
+## Changing the six-equation space
+
+After ruling out all scalar choices on the two original spans, we varied the sixth-stage isotropic subspace by sparse reflections. The [replay and direct checker](vary_six64.py) regenerates the selected trials from seed 1701. It reconstructs the candidate rows in the ternary coordinates. Each has rational dimension 12 and leaves exactly 10 independent equations. For each retained candidate the two displayed basis forms of the next pencil have signature (6,6), square determinant and no obstruction at the primes screened. The common polar index has a large composite factor in each case. No local conclusion at its unresolved prime divisors follows.
+
+| Entry | Parameter | Trial | Composite factor bits |
+|---|---:|---:|---:|
+| 12 | 1377 | [424](candidate_12_424.json) | 3296 |
+| 16 | 1216 | [32](candidate_16_32.json) | 3113 |
+| 16 | 1216 | [40](candidate_16_40.json) | 3114 |
+
+Entry 16 trials 5, 38 and 47 incurred additional failures on both tested basis forms at 19 and 3259, 19 and 179, and 47 and 6947 respectively. We did not test the full local pencil for these three trials. The full obstruction above applies to the two earlier spans only.
+
+After the section and quartic checks run python vary_six64.py 12 and python vary_six64.py 16 for the direct checks. After the discovery replay in [SIX64](SIX64.md) through stage 15, append --replay to reconstruct the selected subspaces and repeat the prime screen. The next search can vary two rows in a six-dimensional space, then extend by the quadratic generator. Only four rows depend on the parameter. The determinant then has degree at most eight, so a verified square root would have degree at most four.
