@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Local maximality outside two bases on entry 16](MAXLOCAL11.md).** Further integral enlargements are excluded except possibly at primes dividing the two large cube roots. This concerns the chosen lattice in the auxiliary quadric.
+
 **[A further 406-bit index on 16](ISO11.md).** Common totally isotropic subspaces give verified enlargements at 14 odd primes, including 12 directions at 53. No global zero follows.
 
 **[Shorter equations and exact residual index on 16](DUAL11.md).** The largest polar entry fell from 3,575 to 2,062 bits. All sixteen reverse identities passed. The remaining polar quotient has an explicit direct sum description and a 76,915-bit order.

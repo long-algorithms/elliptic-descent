@@ -5,12 +5,26 @@ from primeblock11 import eye
 from math import prod
 
 
-def run():
-    d = read("checkedjoin16_balanced")
+def run(
+    start="checkedjoin16_balanced",
+    witness="isotropic16",
+    end="joined_iso16",
+    powers=False,
+):
+    d = read(start)
     B = load(d["dual"])
-    L = [(I(p), load(r)) for p, r in read("isotropic16")]
+    if powers:
+        W = read(witness)
+        L = [(I(p) ** len(k), load(r)) for p, k, r in W]
+        gain = prod(I(p) ** sum(k) for p, k, r in W)
+        assert all(
+            abs(A.det()) * I(p) ** sum(k) == m**64
+            for (m, A), (p, k, r) in zip(L, W, strict=True)
+        )
+    else:
+        L = [(I(p), load(r)) for p, r in read(witness)]
+        gain = prod(p ** R.nrows() for p, R in L)
     M = prod(p for p, _ in L)
-    gain = prod(p ** R.nrows() for p, R in L)
     E = eye(64)
     H = hnf(Z((E * M).tolist() + [r for p, R in L for r in (R * (M // p)).tolist()]))
     assert abs(H.det()) * gain == M**64
@@ -21,7 +35,7 @@ def run():
     assert H * D == M * E and abs(D.det()) == gain
     assert all(not any(mod(R * D, p).entries()) for p, R in L)
     C = D.transpose() * B
-    assert abs(C.det()) == gain * I(read("checkedjoin16")["gain"])
+    assert abs(C.det()) == gain * abs(B.det())
     print(
         "denominator bits",
         M.bit_length(),
@@ -39,7 +53,7 @@ def run():
         assert C.transpose() * T * C == A
         print(j, max(x.bit_length() for x in T.entries()), flush=True)
         out.append([str(x) for x in T.entries()])
-    save("joined_iso16", dict(dual=rows(C), forms=out))
+    save(end, dict(dual=rows(C), forms=out))
 
 
 if __name__ == "__main__":

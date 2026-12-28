@@ -10,15 +10,12 @@ def read(name):
     return json.loads(Path(name + ".json").read_text())
 
 
-def verify():
-    F = [
-        fmpz_mat(64, 64, list(map(fmpz, r)))
-        for r in read("checkedjoin16_balanced")["forms"]
-    ]
+def verify(start="checkedjoin16_balanced", witness="isotropic16", end="joined_iso16"):
+    F = [fmpz_mat(64, 64, list(map(fmpz, r))) for r in read(start)["forms"]]
     assert len(F) == 16
     seen = set()
     gain = 1
-    for p, rows in read("isotropic16"):
+    for p, rows in read(witness):
         assert p > 2 and p not in seen and all(p % q for q in range(2, isqrt(p) + 1))
         seen.add(p)
         V = fmpz_mat([list(map(int, r)) for r in rows])
