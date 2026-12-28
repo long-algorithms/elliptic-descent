@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Entry 12, trial 424](COVER12.md).** Two independent split primes exclude the next maximal isotropic space at every rational parameter of this line.
+
 **[Entry 16 now has an explicit restriction to an octic conic](OCTIC64.md).** The map kills eight independent contractions. [Local obstructions](OCTIC_LOCAL.md) exclude this particular restriction. Two earlier branches have split-prime obstructions.
 
 **[Every nonzero member of the next two pencils is obstructed](LOCAL_PENCIL.md).** All 64 local square-class checks agree in two diagonalizations. Three replacement spans pass preliminary tests. Their large residual factors remain unresolved.
