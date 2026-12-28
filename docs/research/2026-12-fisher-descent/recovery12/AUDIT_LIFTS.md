@@ -1,6 +1,6 @@
 # Fisher 12 and 16. Local audit and elimination of extra primes
 
-The [shared solver](lift12.cjs) implements the [entry 12 construction](LIFTS12.md) also for [entry 16](lift16.json). This tests the homogeneous systems and the linear reduction of hypothetical local input. Neither a marked lift nor a rank improvement is claimed.
+The [shared solver](lift12.cjs) implements the [entry 12 construction](LIFTS12.md) also for [entry 16](lift16.json). This tests the homogeneous systems and the linear reduction of hypothetical local input. [Entry 12](MARKED32.md) and [entry 16](MARKED32_16.md) now have four marked lifts each. The rank bounds remain unchanged.
 
 ## Eliminating two rows on entry 12
 
@@ -51,4 +51,4 @@ node recovery12/audit_lifts.cjs
 | Synthetic solution memberships | 6320 | 1280 |
 | Additional comparisons | 3792 | 768 |
 
-The modules ran under V8. These checks share arithmetic primitives with the solver. They test independent identities, without an independent implementation of the full descent. The Node wrappers and Python integration await executor replay. No BSD or analytic assumption enters these tests.
+The modules ran under V8. These checks share arithmetic primitives with the solver. They test independent identities, without an independent implementation of the full descent. The Node wrappers and Python integration have since been replayed. No BSD or analytic assumption enters these tests.

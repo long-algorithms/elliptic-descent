@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Fisher 16 · Ninth pairing and four explicit 32-lifts](recovery12/MARKED32_16.md).** Both models give sign +1 after vertical correction. The [independent checker](recovery12/audit_marked16.py) verifies 800 local memberships.
+
 **[Fisher 12 · Ninth pairing and four explicit 32-lifts](recovery12/MARKED32.md).** Both eighth models give sign +1 after the vertical correction. [Reproduction and independent membership checks](recovery12/README.md) are available. Neither surviving twist has a certified non-torsion point here.
 
 **27 December 2026. Research prototype. The rank record is unchanged.**

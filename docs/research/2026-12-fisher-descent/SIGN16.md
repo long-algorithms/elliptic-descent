@@ -4,7 +4,7 @@ On the twist with $d=288950584484881$ both eighth models give
 $$
  \Theta_9(1226417483,26093989)=+1 .
 $$
-They have opposite products over the stored places. The vertical correction is essential. By [the Selmer calculation](NINTH.md) this gives $\mathrm{Sel}_{32}(F)\simeq C_2\oplus C_{32}^2$ and predicts four lifts above the marked class. It does not prove positive twist rank. We use the earlier covering, filtration and mixed-pairing arguments. No BSD, GRH or finiteness of Sha is needed.
+They have opposite products over the stored places. The vertical correction is essential. By [the Selmer calculation](NINTH.md) this gives $\mathrm{Sel}_{32}(F)\simeq C_2\oplus C_{32}^2$ and gives [four explicit lifts above the marked class](recovery12/MARKED32_16.md). It does not prove positive twist rank. We use the earlier covering, filtration and mixed-pairing arguments. No BSD, GRH or finiteness of Sha is needed.
 
 ## Local evaluations
 

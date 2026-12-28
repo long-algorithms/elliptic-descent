@@ -1,0 +1,17 @@
+Checked rank-two reduction and discriminant class
+16 0 factorization, fixed parameter and determinant verified
+plane, point and tangent checked
+16 0 transferred tangent and rank-two factorization verified
+16 0 disjointness (127, 25, 3)
+norm equation and all ten normalized products verified
+residual cancellation -885182163 0 [[2141753, 1539950, 1]]
+target 14b677f obstructions [0, 0, 0] classes ['8c779', '10eed9c', '10ce9be', 'ac35b']
+residual cancellation -885182163 1 [[284707, 58191, -1]]
+target 193c756 obstructions [0, 0, 0] classes ['88fb1e', '18ed1fb', '18cd5d9', '8aff3c']
+-885182163 four distinct classes agreed under both normalizations
+residual cancellation -56762698443 0 [[211, 162, 1], [547, 409, 1]]
+target 1129089 obstructions [0, 0, 0] classes ['8dd28d', '18bf868', '189fc4a', '8fd6af']
+residual cancellation -56762698443 1 [[15149, 11676, -1]]
+target 1d899ed obstructions [0, 0, 0] classes ['8d52c1', '18b7824', '1897c06', '8f56e3']
+-56762698443 four distinct classes agreed under both normalizations
+800 local memberships independently verified

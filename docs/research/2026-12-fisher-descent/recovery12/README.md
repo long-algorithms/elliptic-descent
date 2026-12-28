@@ -1,5 +1,7 @@
 # Fisher 12 · Ninth pairing and explicit 32-descent
 
+[Fisher 16 also has four marked 32-lifts](MARKED32_16.md).
+
 **Replay passed.** The [ninth pairing](SIGN12.md) is +1 on both models. [Four lifts](MARKED32.md) survive above the marked class. The twist still has no certified non-torsion point here.
 
 ## Short audit
