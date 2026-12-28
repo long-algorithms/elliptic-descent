@@ -49,3 +49,5 @@ python3 check_transfer12.py
 [The generator](transfer12.py) writes the approximately 912 KiB file rank_two12.json. The [exact checker](check_transfer12.py) reads the file directly without using the lifting code and returns the ten upper entries, $D,\ell,Z$. It verifies all eight products, ten matrix identities and the reductions above.
 
 It remains to find $u_0,v_0\in M$ with $u_0^2-Dv_0^2=a$, or equivalently a representation of one by $R$. Indeed $aR[x]=\ell(x)^2-DZ(x)^2$, and the two linear forms are independent. One can use the first two coordinates alone since their minor is nonzero. This is the next normalization step in [the half-divisor construction](HALVES9.md). No completed function, ninth sign, twist point or rank improvement is claimed.
+
+[An equivalent binary form with 401-bit numerators](NORM_SMALL12.md) is available for this search.
