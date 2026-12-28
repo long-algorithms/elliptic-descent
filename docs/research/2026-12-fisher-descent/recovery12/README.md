@@ -1,26 +1,39 @@
-# Recovery of the Fisher 12 ninth sign
+# Fisher 12 · Ninth pairing and explicit 32-descent
 
-**Pending replay.** The compute session disconnected after separate successful checks and during the integrated test. These are reconstructed scripts and notes, not the exact tested files. The final generated JSON files did not reach GitHub. The [last verified input](../DESCEND2_12.md) and earlier certificates are intact. See [the calculation](SIGN12.md) and [last descent](BAR2_12.md). No rank or priority claim.
+**Replay passed.** The [ninth pairing](SIGN12.md) is +1 on both models. [Four lifts](MARKED32.md) survive above the marked class. The twist still has no certified non-torsion point here.
 
-For recovery, work in a fresh copy of the parent Fisher directory with all earlier generators run through DESCEND2_12. Keep any surviving workspace files separate. In that copy, from its top level use
+## Short audit
+
+From the parent Fisher directory with standard Python and Node, run
+
+~~~sh
+python3 recovery12/audit_marked12.py
+node recovery12/lift12.cjs
+~~~
+
+These check the saved branch memberships and the [local solver](LIFTS12.md). See also [the two-entry audit](AUDIT_LIFTS.md).
+
+## Recompute
+
+Work from the same directory with assertions enabled and the earlier calculations through [DESCEND2_12](../DESCEND2_12.md) and [local input checks](../LOCAL8.md) in place. The final inputs [bar2_12.json](../bar2_12.json) and [lastnorm12.json](../lastnorm12.json) are committed.
 
 ~~~sh
 export PYTHONPATH="$PWD/recovery12:$PWD"
-python3 recovery12/recover_bar2_12.py
-cp -n bar2_replay.json bar2_12.json
 python3 recovery12/check_bar2_12.py
-python3 recovery12/recover_lastnorm12.py
-cp -n lastnorm_replay.json lastnorm12.json
 python3 recovery12/lastnorm12.py
 python3 recovery12/ninth12.py
+python3 recovery12/lift_input12.py
 ~~~
 
-The original generated file lengths with Python json.dump(indent=1) and no trailing newline were 97807 bytes for bar2_12.json and 15527 for lastnorm12.json. Different PARI or LLL choices can alter the latter, the scalar normalization and the exceptional primes. Validate identities even if lengths match. The first generator used 1289 to exponent 16384, 13 points and two embeddings. The second used a denominator ideal, a short multiplier and three-space restriction. Save the resulting exact certificates and rerun the full proof before upgrading the status.
+Compare the [pairing log](ninth12.txt) and [lift log](marked32.txt). The last command regenerates the branch residues and the full result objects, including constants for the unscaled functions. It checks equality to the committed data and runs the independent local checker.
 
-The last script tests the stored branches, two normalizations per scale and four additional direct evaluations. The text table records the observed values from the separate run. If the choice of norm solution changes, recompute the residual ideal and select its primes in residual12.py. The old signs and primes are checks for reproducing the original choices, not conditions to impose on different choices. The total pairing must agree independently of the normalization. The 3-adic label is checked by orientation.py.
+## Optional reconstruction
 
-## Lifting to 32
+~~~sh
+python3 recovery12/recover_bar2_12.py
+cmp bar2_replay.json bar2_12.json
+python3 recovery12/recover_lastnorm12.py
+cmp lastnorm_replay.json lastnorm12.json
+~~~
 
-[The local equations and affine solver](LIFTS12.md) can be checked without the two missing files. Supplying the actual marked input to the solver still requires replay of the steps above.
-
-[Local audit for both entries](AUDIT_LIFTS.md) includes the entry 16 base system and the two-row elimination at the four residual primes of entry 12.
+The section reconstruction used 13 points, two embeddings and 1289 to exponent 16384. The current files have sizes 97807 and 15723 bytes. PARI or lattice reduction choices can change the norm solution. The first, unarchived run had 15527 bytes in the second file. Check exact identities on any replacement. A different choice may require different conic modifiers and new output files. Preserve the committed inputs for fixed replay.

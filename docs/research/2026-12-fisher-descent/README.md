@@ -1,10 +1,10 @@
 # Higher descent on quadratic twists of rank-four curves
 
-**[28 December 2026. Descent of the first half-divisor on entry 12](STAR12.md).** Exact identities give the first function over a quadratic field on the seventh covering. The remaining descent and the second companion are open.
+**[Fisher 12 · Ninth pairing and four explicit 32-lifts](recovery12/MARKED32.md).** Both eighth models give sign +1 after the vertical correction. [Reproduction and independent membership checks](recovery12/README.md) are available. Neither surviving twist has a certified non-torsion point here.
 
 **27 December 2026. Research prototype. The rank record is unchanged.**
 
-**[Ninth pairing and partial 32-descent](LEVEL9.md).** We determine the 32-Selmer groups of the two isogenous quotients and construct 16 explicit 32-covering classes on each original twist. These lie above doubled classes and their translates. The two marked ninth signs remain open.
+**[Ninth pairing and partial 32-descent](LEVEL9.md).** We determine the 32-Selmer groups of the two isogenous quotients and construct 16 explicit 32-covering classes on each original twist. These lie above doubled classes and their translates. The marked ninth sign on entry 16 remains open.
 
 **[Seventh pairings and explicit 16-descent](FOUR.md)** leave only entries 12 and 16 of the [25 rational inputs](SCREEN.md) as rank-six candidates. Entries 3 and 13 have quadratic rank four unconditionally. On each surviving entry two locally soluble scales give one 16-Selmer class above the marked first class. The [nine-row calculation](NINE.md) gives the earlier steps.
 
