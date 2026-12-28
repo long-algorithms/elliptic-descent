@@ -1,4 +1,4 @@
-"""Evaluate the rescaled mixed function directly at the four residual primes."""
+"""Evaluate the rescaled mixed function directly at the residual primes."""
 from fractions import Fraction
 from flint import nmod_poly
 from sympy import sqrt_mod
@@ -9,7 +9,11 @@ from quartic9 import IJ
 from fibre9 import rat
 from finish12 import small
 
-def points(p,s,N=64):
+def points(p,s,N=80):
+    # Work at odd split primes. The two successive nonunit roots
+    # lose at most 3 and 7+4 absolute digits (strip valuations < 8).
+    # At least 66 digits remain for the final 64-digit evaluation.
+    assert p>2 and N>=80
     m=p**N
     def inv(t):return pow(t,-1,m)
     def red(z):
@@ -22,13 +26,21 @@ def points(p,s,N=64):
                 t=(t-(t*t-x)*inv(2*t))%m
             assert (t*t-x)%m==0
             yield t
+    def scaled(x,y=1):
+        i=j=0
+        while i<8 and x%p==0:i+=1;x//=p
+        while j<8 and y%p==0:j+=1;y//=p
+        if max(i,j)>=8 or (i-j)%2:return
+        for t in roots(x*inv(y)):
+            k=(i-j)//2
+            yield t*p**k if k>=0 else Fraction(t,p**(-k))
     def plain(A,X,n):
         return dot(map(red,A),mon(X,n))%m
     def pair(A,X,n,j):
         return plain([a[j] for a in A],X,n)
     F,G=o["F"],o["G"]
     a=red(alpha(s))
-    for i in range(100):
+    for i in range(min(p,256)):
         h=nmod_poly([0,1],p)
         def pieces(Q):
             return dot(Q,mon([1,i,h,0],2)),Q[3]+i*Q[6]+h*Q[8],Q[9]
@@ -51,7 +63,7 @@ def points(p,s,N=64):
             for w in roots(dot(o["f"],mon(X,2))*inv(o["m"])):
                 for v in roots(plain(T[0],X,4)+w*plain(T[1],X,3)):
                     D0=(w*plain(T[3][0],X,1)+plain(T[3][1],X,2)+v*red(T[4]))%m
-                    if D0%p==0:continue
+                    if D0==0:continue
                     def comp(j):
                         b1,b2,b3,b4=[pair(row,X,h,j) for h,row in enumerate(theta["sections"],1)]
                         return ((w*b1+b2)*v+w*b3+b4)%m
@@ -59,21 +71,32 @@ def points(p,s,N=64):
                     a0,a1=map(red,theta["norm"][:2])
                     U=(x0*a0+d*x1*a1)%m
                     J=(x1*a0+x0*a1)%m
-                    for R in roots(U*U-d*J*J):
-                        for z0 in roots((U+R)*inv(a*v*D0)):
+                    for R in scaled((U*U-d*J*J)%m):
+                        for z0 in scaled((U+R)%m,(a*v*D0)%m):
                             yield X,w,v,R,z0
+
+def extras(D):
+    from sympy import factorint
+    from trace12 import e
+    n=abs(int(D[0].a*D[1].b-D[1].a*D[0].b))
+    assert 0<n<2**64
+    factors=[p for p in factorint(n) if p not in e["S"]]
+    assert all(n%(p*p)!=0 and pow(d,(p-1)//2,p)==1 for p in factors)
+    return factors
+
 
 def test(data,s,I,index):
     c,D=small(I,index)
-    p={(-393742947,0):25793,(-393742947,1):1780201,(-36439279257,0):51721,(-36439279257,1):17669}[s,index]
-    assert int(D[0].a*D[1].b-D[1].a*D[0].b)%p==0
-    X,*t=next(points(p,s))
-    cv=balls(p,64)
-    g=value(s,data,list(map(cv,X)),*map(cv,t))
-    v=type(g)(c.a,c.b)*g
-    z=[v.a.v,v.b.v]
-    err=min(int(a.padicprec(p)) for a in z)
-    sym=symbol(12,*[Fraction(str(gp.lift(a))) for a in z],p,err)
-    assert int(v.norm().v.valuation(p))==1
-    print("Direct check",p,"norm valuation 1, symbol",sym,flush=True)
-    return sym
+    result=1
+    for p in extras(D):
+        X,*t=next(points(p,s))
+        cv=balls(p,64)
+        g=value(s,data,list(map(cv,X)),*map(cv,t))
+        v=type(g)(c.a,c.b)*g
+        z=[v.a.v,v.b.v]
+        err=min(int(a.padicprec(p)) for a in z)
+        sym=symbol(12,*[Fraction(str(gp.lift(a))) for a in z],p,err)
+        assert int(v.norm().v.valuation(p))==1
+        print("Direct check",p,"norm valuation 1, symbol",sym,flush=True)
+        result*=sym
+    return result

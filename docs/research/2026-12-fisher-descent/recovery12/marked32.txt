@@ -1,0 +1,14 @@
+Exact pullback checked, discriminant square class verified
+Absolute norm numerator lengths 47585 3039
+residual cancellation -393742947 0 [[25793, 20892, -1]]
+target 3b82b9 obstructions [0, 0, 0] classes ['819ea3', 'a1ce22', 'c09780', 'e0c701']
+residual cancellation -393742947 1 [[1780201, 1733516, 1]]
+target b380a0 obstructions [0, 0, 0] classes ['819e00', 'a1ce81', 'c09723', 'e0c7a2']
+-393742947 four distinct classes agreed under both normalizations
+residual cancellation -36439279257 0 [[107, 32, -1]]
+target a72ec1 obstructions [0, 0, 0] classes ['96c64c', 'b696cd', 'd7cf6f', 'f79fee']
+residual cancellation -36439279257 1 [[97, 38, -1], [36497, 35946, 1]]
+target 262cf5 obstructions [0, 0, 0] classes ['964feb', 'b61f6a', 'd746c8', 'f71649']
+-36439279257 four distinct classes agreed under both normalizations
+768 local memberships independently verified
+{ branches: 6320, membership: 3792, flips: [ 20, 22, 22, 21, 22 ] }
