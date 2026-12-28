@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Four half systems for the eleventh pairing](PENCILS11.md).** All four quartic models passed finite checks. The first fixed quadric for each twist now has an equivalent system of eight rational equations with matrix entries of at most 99 and 74 bits respectively. Both signs remain open.
+
 **[All 8-coverings over the second fourth models](ETA8.md).** Both fibres are explicit. The unrestricted coordinate searches on these models reached 5 × 10¹⁰ and 4 × 10¹⁰. Neither found a point.
 
 **[Eleventh pairing inputs](ELEVEN.md).** Both second 4-coverings have passed the equation, Kummer orientation and local checks. The mixed pairing on the existing 16-covering and the new 4-covering still needs evaluation.
