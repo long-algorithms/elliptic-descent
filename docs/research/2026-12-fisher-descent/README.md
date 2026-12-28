@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Explicit maximal subspaces for four rational equations](QUARTIC64.md).** On both entries the remaining restrictions have rank 12 on 24 rational variables. The maps and a direct integer checker are included. These are intermediate conic calculations.
+
 **[Soluble conics on both second fixed quadrics](SECTION64.md).** Two checks reduce each global point search to three field variables. The archived maps remove both large auxiliary primes from the polar indices.
 
 **[Both second fixed quadrics have points over their degree-sixteen fields](LOCAL64.md).** Hasse–Minkowski applies after checking all real places and 127 finite places on the two systems. The smallest published equations have 67-bit and 69-bit polar entries. Explicit global points and the eleventh signs remain open.
