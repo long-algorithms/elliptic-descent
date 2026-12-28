@@ -47,4 +47,4 @@ $$
 $$
 Hence $R[y_0^t]=(w\gamma^t y_1/m_0)^2$ is a nonzero square, which yields a local representation of one. This argument needs the product square identity on the covering. Projective section coordinates alone would not suffice.
 
-Under these hypotheses Hasse–Minkowski applied to $F\oplus\langle-1\rangle$ gives a global solution, since an isotropic binary $F$ already represents one. This paragraph is an implication from the preceding geometric hypotheses. The small-matrix certificate checks the equivalence independently and does not construct the solution or recheck all local covering points. Explicit normalization remains the next step.
+Under these hypotheses Hasse–Minkowski applied to $F\oplus\langle-1\rangle$ gives a global solution, since an isotropic binary $F$ already represents one. This paragraph is an implication from the preceding geometric hypotheses. The small-matrix certificate checks the equivalence independently and does not construct the solution or recheck all local covering points. See [the explicit solution and second half-divisor](HALF2_12.md) for the subsequent construction.

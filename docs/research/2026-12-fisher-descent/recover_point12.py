@@ -51,12 +51,12 @@ def check_archived(Y, H, A):
     print("Rational restriction and projective quadratic-field coordinates verified")
 
 
-def solve(A):
+def solve(A, auxiliary="section_aux12"):
     # Discovery only. Auxiliary factors assist PARI. Check every answer exactly.
     G = p.matrix(3, 3, [int(x) for x in A.entries()])
     adj = Z(G.matadjoint().python())
     C = Z([row + [0] for row in adj.tolist()] + [[0, 0, 0, d]])
-    extras = [int(x) for x in read("section_aux12")]
+    extras = [int(x) for x in read(auxiliary)]
     added = []
     try:
         for l in extras:
