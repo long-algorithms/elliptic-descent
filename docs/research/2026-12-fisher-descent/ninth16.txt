@@ -1,0 +1,54 @@
+Checked rank-two reduction and discriminant class
+16 0 factorization, fixed parameter and determinant verified
+plane, point and tangent checked
+16 0 transferred tangent and rank-two factorization verified
+16 0 disjointness (127, 25, 3)
+norm equation and all ten normalized products verified
+0 -885182163 4 1 1 1 1
+0 -56762698443 4 1 1 1 1
+2 -885182163 4 -1 -1 -1 -1
+2 -56762698443 4 1 1 1 1
+3 -885182163 4 1 1 1 1
+3 -56762698443 4 1 1 1 1
+5 -885182163 4 1 1 1 1
+5 -56762698443 4 1 1 1 1
+7 -885182163 4 -1 -1 -1 -1
+7 -56762698443 4 1 1 1 1
+11 -885182163 2 1 1
+11 -56762698443 2 1 1
+17 -885182163 2 1 1
+17 -56762698443 2 1 1
+23 -885182163 2 1 1
+23 -56762698443 2 1 1
+47 -885182163 4 1 1 1 1
+47 -56762698443 4 1 1 1 1
+59 -885182163 4 -1 -1 -1 -1
+59 -56762698443 4 1 1 1 1
+61 -885182163 2 1 1
+61 -56762698443 2 1 1
+89 -885182163 2 1 1
+89 -56762698443 2 1 1
+139 -885182163 4 -1 -1 -1 -1
+139 -56762698443 4 -1 -1 -1 -1
+2069 -885182163 2 1 1
+2069 -56762698443 2 1 1
+5981 -885182163 2 1 1
+5981 -56762698443 2 1 1
+442271 -885182163 4 1 1 1 1
+442271 -56762698443 4 1 1 1 1
+Stored products only {-885182163: 1, -56762698443: -1}
+Direct check 2141753 norm valuation 1, symbol -1
+Reduced norm 14992271 {7: 1, 2141753: 1}
+scale -885182163 corrections [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1] residual -1 outside 1
+Direct check 284707 norm valuation 1, symbol 1
+Reduced norm 13665936 {2: 4, 3: 1, 284707: 1}
+scale -885182163 corrections [1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1] residual 1 outside 1
+Ninth pairing -885182163 1 1 1
+Direct check 211 norm valuation 1, symbol -1
+Direct check 547 norm valuation 1, symbol -1
+Reduced norm 1731255 {3: 1, 5: 1, 211: 1, 547: 1}
+scale -56762698443 corrections [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1] residual 1 outside -1
+Direct check 15149 norm valuation 1, symbol 1
+Reduced norm 3029800 {2: 3, 5: 2, 15149: 1}
+scale -56762698443 corrections [1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 1, 1, 1, 1, 1, 1] residual 1 outside -1
+Ninth pairing -56762698443 -1 -1 1
