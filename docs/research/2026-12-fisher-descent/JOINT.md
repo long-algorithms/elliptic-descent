@@ -6,9 +6,10 @@ The [residual algebra argument](RESIDUAL_ALGEBRA.md) gives an existence result w
 
 | Entry | Polar bits before | After changing bases | After balancing | Variable index bits, total | Equation index bits | Polar quotient order bits |
 |---|---:|---:|---:|---:|---:|---:|
+| 12 | 5,322 | 145 | 103 | 341,035 | 33,202 | 2,708 |
 | 16 | 2,054 | 102 | 77 | 135,680 | 12,562 | 217 |
 
-Polar bits measure the largest absolute entry of the 16 symmetric polar matrices. The equations are $x^T G_j x/2=0$, so the diagonals are twice the square coefficients. The four JSON files per row contain four matrices each in order. Each list gives the upper triangle in row order including the diagonal. Use exact integers. For entry 16, start with [polar_16_0.json](polar_16_0.json), [1](polar_16_1.json), [2](polar_16_2.json) and [3](polar_16_3.json). The function `forms(16)` in [fieldaction.py](fieldaction.py) reads the four files.
+Polar bits measure the largest absolute entry of the 16 symmetric polar matrices. The equations are $x^T G_j x/2=0$, so the diagonals are twice the square coefficients. The four JSON files per row contain four matrices each in order. Each list gives the upper triangle in row order including the diagonal. Use exact integers. For entry 12, start with [polar_12_0.json](polar_12_0.json), [1](polar_12_1.json), [2](polar_12_2.json) and [3](polar_12_3.json). For entry 16, start with [polar_16_0.json](polar_16_0.json), [1](polar_16_1.json), [2](polar_16_2.json) and [3](polar_16_3.json). The function `forms(i)` in [fieldaction.py](fieldaction.py) reads the four files.
 
 ## Local argument
 
@@ -33,11 +34,17 @@ V^T T_j V=\sum_l W_{jl}G_l^{\rm original}
 $$
 for the cumulative transformations, testing all 33,280 coefficients. Hence rational solutions correspond in both directions by $y=Vx$. The gcd of the final polar determinants with $cb$ is one. [profile_system.py](profile_system.py) takes the Smith form of the stacked rows and verifies that the lattice spanned by the quadratic values is primitive. The latter calculation uses the undoubled diagonals and the cross coefficients.
 
+For entry 12 the Smith calculation gives the order
+$$
+2^9 13^2(19\cdot29\cdot43\cdot89\cdot203659)^4 251^2 a^{16},
+$$
+with the 158-bit base $a$ of [REDUCE12](REDUCE12.md). Before the reduction the order had 201,914 bits. A [separate trial change](trial158.py) at $a$ doubled the kernel dimension from 16 to 32 but only 16 dimensions survived the next divisibility test. The resulting kernel again had dimension 16 and span rank eight. We kept the original lattice at $a$. To replay this trial, run `python trial158.py` after generating `restrict12_158.json` in the first reduction.
+
 For entry 16 the Smith invariants are 60 ones, three copies of $s=17048084484607979$ and one copy of $2s$. Thus the polar quotient order is $2s^4$, down from the previous 75,586-bit order. Since both transformations for the additional step are invertible away from $cb$, the local exclusions at the other primes persist.
 
 ## Replay
 
-Use the same environment as the preceding lattice calculations, with assertions enabled. The files for the starting lattice and its base data must already exist. The checks do not need the octic field embeddings used during discovery.
+Use the same environment as the preceding lattice calculations, with assertions enabled. The files for the starting lattice and its base data must already exist. Replace 16 by 12 in each command for the other entry. The checks do not need the octic field embeddings used during discovery.
 
 ~~~sh
 python adjust.py 16
@@ -50,6 +57,6 @@ python profile_system.py 16
 python fieldaction.py 16
 ~~~
 
-[The action computation](fieldaction.py) uses a nonsingular first matrix and recovers structure constants for the operators $G_0^{-1}G_j$ from their effect on the first coordinate vector. After saturation and reduction it checks every identity $G_h T=\sum_l U_{hl} G_l$ for each recovered action, clearing denominators. On entry 16 all 16 variable actions are integral. This does not assert that the order is maximal.
+[The action computation](fieldaction.py) uses a nonsingular first matrix and recovers structure constants for the operators $G_0^{-1}G_j$ from their effect on the first coordinate vector. After saturation and reduction it checks every identity $G_h T=\sum_l U_{hl} G_l$ for each recovered action, clearing denominators. On both entries all 16 variable actions are integral. This does not assert that the order is maximal.
 
 This is an unconditional reduction of the auxiliary equations. It does not settle their rational solubility or the eleventh sign.
