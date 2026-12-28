@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Rank-one recovery](RANK_ONE.md).** A skew-symmetric matrix attached to the input reduces a rank-one search in an affine plane to two linear equations when the kernel test has full rank.
+
 **[Quadratic norm reduction](RELATIVE_NORM.md).** When the norm radicand comes from the preceding field, one conic and one four-variable quadratic form in that field suffice. The reconstruction code checks the result.
 
 **[Two-parameter rank-two lifting](RANK_TWO_LIFT.md).** The cubic Schur equations let us lift a transverse matrix solution by doubling precision. This is the lifting step used on the second model of Fisher 16.
