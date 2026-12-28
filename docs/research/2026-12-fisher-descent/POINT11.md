@@ -84,7 +84,7 @@ The corrected conic over $N$ is
 $$
  \boxed{\kappa(a x^2+2bxy+c y^2)=t^2.}
 $$
-It has a point by Hasse–Minkowski. At each completion of $N$ take a point on the seventh cover, using its local solubility over the underlying rational completion. Smoothness lets us avoid the finite exceptional loci, including the zero divisor of the nonzero tangent section. The above identities represent a nonzero square by $\kappa R$. To pass to two variables, project along the radical onto the first two coordinates using the inverse leading block. This preserves the value since the Schur complement vanishes. Finally a smooth conic with a point over the infinite field $N$ has points away from $t=0$. We still need an **explicit** such point.
+It has a point by Hasse–Minkowski. At each completion of $N$ take a point on the seventh cover, using its local solubility over the underlying rational completion. Smoothness lets us avoid the finite exceptional loci, including the zero divisor of the nonzero tangent section. The above identities represent a nonzero square by $\kappa R$. To pass to two variables, project along the radical onto the first two coordinates using the inverse leading block. This preserves the value since the Schur complement vanishes. Finally a smooth conic with a point over the infinite field $N$ has points away from $t=0$. [An explicit point and the resulting half-function](HALFNORM11.md) are now available.
 
 ### Local falsification of the old equation
 
