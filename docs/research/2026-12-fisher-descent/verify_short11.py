@@ -4,6 +4,7 @@ from quartic9 import mons, key, IJ
 from quartic11 import read, inputs, arguments
 from fixed11 import setup
 from itertools import product
+from compact11 import convert
 
 
 def span(rows):
@@ -41,6 +42,10 @@ def verify(i, j):
     W, P = [[[load(z) for z in r] for r in doc[name]] for name in ("basis", "pencil")]
     assert [len(r) for r in W] == [8] * 4 and [len(r) for r in P] == [10] * 2
     assert len(span(W)[0]) == 4 and len(span(P)[0]) == 2
+
+    if j == 2:
+        F, U, V, A, B, S, k = convert(F, U, V, A, B, S, k)
+        W, P = [[[F(x) for x in r] for r in mat] for mat in (W, P)]
 
     def times(a, C):
         return [
