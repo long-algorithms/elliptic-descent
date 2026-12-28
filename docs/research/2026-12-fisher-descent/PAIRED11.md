@@ -58,7 +58,7 @@ python test_involutions11.py 12
 python test_involutions11.py 16
 ~~~
 
-The raw version of the exact search for entry 12 uses **python paired11.py 12 --raw**. The corresponding checker takes the same arguments. Raw coefficients are considerably larger. No completed raw determinant match is claimed here.
+The raw version of the exact search for entry 12 uses **python paired11.py 12 --raw**. The corresponding checker takes the same arguments. Raw coefficients are considerably larger. The [subsequent calculation](BLOCK11.md) gives a determinant match on the raw pencil.
 
 | File | SHA-256 |
 |---|---|

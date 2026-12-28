@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Entry 12 determinant and entry 16 lattice](BLOCK11.md).** The original second pencil on 12 now gives an exact determinant match. The separate raw audit is pending. For 16, compression of 1,024 rows to 64 and a lattice enlargement of 47,083-bit index passed direct checks on all sixteen forms.
+
 **[Model-two coordinate swap and scale](ALIGNED11.md).** The denominator identities passed all twelve exact fibre checks. The two eighth scales give the same multiplier square class on each row. The entry 16 second fixed quadric now has sixteen rational equations in 64 variables.
 
 **[Second pencils and conjugation tests](PAIRED11.md).** Entry 16 has a compact second pencil and a checked determinant match. Only one of the four conjugations survived the residue tests on each row. They differ between rows.
