@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Every nonzero member of the next two pencils is obstructed](LOCAL_PENCIL.md).** All 64 local square-class checks agree in two diagonalizations. Continuing this procedure requires changing the chosen spaces.
+
 **[Six simultaneous equations and the degree-eight sieve](SIX64.md).** The two reflected spans have twelve rational variables and ten independent restrictions. The direct audits exhibit the next local obstructions. An earlier entry 12 branch has a determinant obstruction over the quartic field.
 
 **[Explicit maximal subspaces for four rational equations](QUARTIC64.md).** On both entries the remaining restrictions have rank 12 on 24 rational variables. The maps and a direct integer checker are included. These are intermediate conic calculations.
