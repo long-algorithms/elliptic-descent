@@ -28,13 +28,24 @@ def audit(i, stem="reducedsystem"):
     W = matrix(doc["change"])
     assert (V.nrows(), V.ncols(), W.nrows(), W.ncols()) == (64, 64, 16, 16)
     gain, support = expected(i)
-    assert abs(W.det()) == gain
+    extra = I(1)
+    if stem in ("square_final", "integral_final"):
+        assert (stem, i) in (("square_final", 12), ("integral_final", 16))
+        old = read(f"balanced_system{i}")
+        step = read(f"compact_map{i}")
+        X, Y = matrix(step["dual"]), matrix(step["change"])
+        assert V == X * matrix(old["dual"]) and W == Y * matrix(old["change"])
+        extra = abs(Y.det())
+        assert extra == (
+            1 if i == 12 else I("945177546464245131976571700746649600000000000")
+        )
+    assert abs(W.det()) == gain * extra
     index = abs(V.det())
     assert index > 0 and index % (gain**7) == 0
     print(
         "variable and equation index bits",
         index.bit_length(),
-        gain.bit_length(),
+        (gain * extra).bit_length(),
         flush=True,
     )
     base = matrix(read(f"quad16_{i}")["forms"])
