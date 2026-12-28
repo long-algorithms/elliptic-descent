@@ -63,4 +63,4 @@ For each selected small prime take the common radical, divide the forms on the r
 
 ## Explicit point
 
-[The conic point and original tangent](TANGENT12.md) are now verified. The rank-two transfer remains open.
+[The conic point and original tangent](TANGENT12.md) are now verified. [The rank-two transfer](TRANSFER12.md) is verified as well.

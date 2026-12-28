@@ -53,4 +53,4 @@ We describe the intermediate choices to distinguish discovery from the exact cer
 
 ## Next equation
 
-Transfer the square of $\gamma$ through the conjugate section products and find a rank-two representative modulo the two relations of the unconjugated pencil. Verify the discriminant, disjointness of the factor line and the required norm equation before using a function in [the half-divisor construction](HALVES9.md).
+[The transfer and line tests](TRANSFER12.md) now pass. Solve the remaining norm equation before constructing the second function.
