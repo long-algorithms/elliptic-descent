@@ -29,9 +29,12 @@ def check(G, p):
     assert small(G, p) == [k]
     print("test", p, k, flush=True)
     if p == 2:
-        assert k == 1 and any(T[0, 0] % 4 for T in F)
+        assert k <= 12
+        for i in range(1, 1 << k):
+            x = Z([[(i >> j) & 1 for j in range(k)]])
+            assert any((x * T * x.transpose())[0, 0] % 4 for T in F)
         return k
-    assert k == 4
+    assert 1 <= k <= 4
     mons = list(tuples(range(k), 5))
     R = []
     for T in F:
@@ -46,7 +49,7 @@ def check(G, p):
     print("degree five", p, d, flush=True)
     if d == len(mons):
         return k
-    assert p < 100
+    assert p ** (k - 1) < 1000000 and p < 1000000
     D = np.array(
         [[[int(x % p) for x in r] for r in T.tolist()] for T in F], dtype=np.int64
     )

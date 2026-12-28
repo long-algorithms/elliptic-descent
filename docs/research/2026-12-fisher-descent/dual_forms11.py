@@ -13,7 +13,7 @@ def run(stem):
     assert M % q == 0
     print("dual", q.bit_length(), max(x.bit_length() for x in B.entries()), flush=True)
     result = []
-    for j, G in enumerate(data(16)):
+    for j, G in enumerate(data(12 if stem == "checkedjoin12" else 16)):
         T = (((U * G) / q) * U.transpose()) / q
         assert T == T.transpose() and all(T[k, k] % 2 == 0 for k in range(64))
         assert B.transpose() * T * B == G

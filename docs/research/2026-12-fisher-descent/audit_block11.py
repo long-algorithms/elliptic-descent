@@ -28,7 +28,7 @@ def verify(stem):
     assert H * L == Z([[m * (i == j) for i in range(n)] for j in range(n)])
     index = prod(L[i, i] for i in range(n))
     assert index == I(d["gain"])
-    G = read("quad16_16")["forms"]
+    G = read("quad16_12" if stem == "checkedjoin12" else "quad16_16")["forms"]
     assert len(G) == 16
     largest = 0
     for s in G:

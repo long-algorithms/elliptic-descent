@@ -42,7 +42,7 @@ def extra(W, F, m):
     return [(m, H)]
 
 
-def combine(A):
+def combine(A, stem="checkedjoin16", center=False):
     M = prod(m for m, _ in A)
     n = 64
     H = Z(n, n)
@@ -61,6 +61,14 @@ def combine(A):
             H[i, j] = (
                 sum(t * (H[i, i] // K[i, i]) * K[i, j] for t, (m, K) in zip(pre, A)) % M
             )
+    if center:
+        # Unimodular operations on earlier rows keep the CRT lattice.
+        for i in range(n):
+            for j in range(i - 1, -1, -1):
+                q = (H[i, j] + H[j, j] // 2) // H[j, j]
+                if q:
+                    for k in range(j + 1):
+                        H[i, k] -= q * H[j, k]
     L = Z(n, n)
     for k in range(n):
         for t in range(k, -1, -1):
@@ -71,7 +79,7 @@ def combine(A):
     gain = prod(L[i, i] for i in range(n))
     assert gain == prod(m**n // prod(K[i, i] for i in range(n)) for m, K in A)
     print("total", M.bit_length(), gain.bit_length(), flush=True)
-    save("checkedjoin16", dict(M=str(M), basis=rows(H), inverse=rows(L), gain=str(gain)))
+    save(stem, dict(M=str(M), basis=rows(H), inverse=rows(L), gain=str(gain)))
     return H, M
 
 

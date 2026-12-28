@@ -1,5 +1,7 @@
 # Higher descent on quadratic twists of rank-four curves
 
+**[Local maximality outside three bases on entry 12](REDUCE12.md).** The reduced forms have polar entries of at most 5,322 bits. The last enlargement includes a four-dimensional subspace obtained over a quartic finite field. All 33,280 original coefficients were recovered.
+
 **[Entry 12 compact second pencil](PROJECT11.md).** A staged projection method produced the same compact pencil by two paths. Independent checks passed for the sections, base divisor, even and mixed terms, determinant and all 33,280 rational coefficients.
 
 **[Local maximality outside two bases on entry 16](MAXLOCAL11.md).** Further integral enlargements are excluded except possibly at primes dividing the two large cube roots. This concerns the chosen lattice in the auxiliary quadric.
