@@ -1,6 +1,6 @@
 # Fisher 16 · Binary reduction for the second companion
 
-The [verified tangent transfer](COMP_TANGENT16.md) gives a rank-two symmetric matrix $R$ over the octic field. We reduce the problem of representing one by $R$ to a binary equation. Its [matrix](bin16.json) has tower-coordinate numerators of at most 681 bits and a common denominator of 339 bits. The existence argument in [ISOTROPY16](ISOTROPY16.md) applies. This reduction does not yet supply a representing vector.
+The [verified tangent transfer](COMP_TANGENT16.md) gives a rank-two symmetric matrix $R$ over the octic field. We reduce the problem of representing one by $R$ to a binary equation. Its [matrix](bin16.json) has tower-coordinate numerators of at most 681 bits and a common denominator of 339 bits. The existence argument in [ISOTROPY16](ISOTROPY16.md) applies. [Two representing vectors](HALF2_16.md) are now available.
 
 Use $U=X/m$ from the [quadric compression](SECTION16.md). Let $T$ be the first two rows of $h\bar U$, using the [scalar](h16b.json) and conjugating $\epsilon$ only. For the two [covectors](cov16.json) in $C$, put
 $$
