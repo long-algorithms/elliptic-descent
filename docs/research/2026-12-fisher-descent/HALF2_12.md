@@ -54,3 +54,5 @@ python3 recover_norm12.py
 [The exact checker](half2_12.py) verifies the normalization, residual and coefficient construction. [The audit](audit_half2_12.py) multiplies polynomials using ordinary rational arithmetic and reduces exponents by the three defining equations. It also checks rejection of all 24 single-coordinate increments. It solves the two-row pullback independently modulo 151, 179 and 211 and checks eight affine evaluations per prime on $X$, including the relative sign, product and quotient. These are regression checks. The divisor argument uses the exact identities. [Reconstruction](recover_norm12.py) verifies the rational restriction and produces another solution, which can vary with PARI. Neither BSD nor GRH is used.
 
 The next calculation is the squareclass of $h_{2,M}h_{2,M}^*$ for $e^*=-e$ and its trivialization up to constants after pullback. Both field descents, vertical support and the ninth pairing still require checks.
+
+[The conjugate-product identity](STAR2_12.md) has since been verified.
